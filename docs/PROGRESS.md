@@ -1,0 +1,138 @@
+# Progresso — Bíblia de Bolso
+
+## Estado atual
+
+- Etapa preliminar concluída: briefing original em [BRIEFING.md](BRIEFING.md) e instrução em [CLAUDE.md](../CLAUDE.md).
+- Commit inicial: `3e1c1d8`, `docs: adiciona briefing do projeto`, enviado a `origin/main`.
+- Branch: `feat/fase-0-fundacao`. O usuário aprovou o plano e as remoções propostas em 02/12/2026.
+- Implementação da Fase 0 pronta; commits enviados e [PR #17](https://github.com/tavysmikael/the-bible/pull/17) aberto em rascunho. Aceite em Expo Go físico ainda pendente.
+
+## Realizado na Fase 0
+
+- Workspaces sem Nx, TypeScript estrito, ESLint flat config, Prettier, Husky, lint-staged e commitlint.
+- API Nest 12, configuração Zod, validação Standard Schema, Pino, Helmet, Throttler, erros padronizados, Swagger e endpoints health/ready.
+- Prisma 7.10.1 com adapter-pg; PostgreSQL 18.7 isolado. Nenhuma migration, tabela ou volume legado foi alterado.
+- App Expo SDK 58, Router com rotas tipadas, cliente com validação de contrato, host automático, TanStack Query, i18n pt-BR, estados de carregamento/erro/nova tentativa e atribuição BLIVRE.
+- 66 JSONs preservados byte a byte em bible-data; parser e algoritmo de slugs portados. O original do parser e do seed também foi preservado em arquivos de referência.
+- API legada, web, suíte antiga, cliente antigo e Nx removidos somente neste worktree, conforme aprovação. Prisma da raiz permanece como referência.
+- CI com cache pnpm, PostgreSQL de teste e Actions atuais fixadas por SHA; Dependabot semanal.
+- [ADR](adr/0001-stack.md), [learning](learning/fase-0.md) e [README](../README.md).
+
+## Evidências de validação local
+
+- `pnpm typecheck`: passou em todos os pacotes e ferramentas.
+- `pnpm lint`: passou sem avisos; fontes do produto sem JS/JSX e regras contra any explícito/operações inseguras.
+- `pnpm test`: 18 testes passaram (2 dados, 2 contratos, 7 mobile, 7 API).
+- A integração inicia a API compilada por HTTP real e consulta o PostgreSQL; também verifica prontidão 503 com banco inacessível, validação 400, erro 404, OpenAPI e 429 com Retry-After.
+- `npx expo-doctor`: 20/20 checks; `npx expo install --check`: dependências compatíveis.
+- `pnpm --filter @biblia/mobile export:android`: bundle Android/Hermes gerado com sucesso.
+- `pnpm peers check`: sem incompatibilidades.
+- Imagem Docker multi-stage final construída e executada: o próprio cliente tipado mobile validou health, ready respondeu 200, runtime não root e sem .env embutido.
+- Clone limpo com instalação congelada validado, sem reutilizar node_modules; typecheck, lint, formatação e os 18 testes passaram nessa cópia.
+- Comandos de desenvolvimento iniciados e conferidos: API responde health/ready na porta 3000; Metro usa Expo Go em `exp://192.168.1.5:8081`. O endereço é desta sessão e pode mudar em outra rede.
+- Contraste calculado: texto principal sobre papel 14,12:1; texto secundário sobre papel 5,60:1 e sobre cartão 5,13:1. Alvo do botão 48 px, textos escaláveis e status com anúncio de acessibilidade. Auditoria real com leitor de tela fica registrada como pendente.
+
+## Ajustes justificados durante implementação
+
+- Mantido ESLint 10 suportado e retirado o preset eslint-config-expo não utilizado, cujos plugins restringiam os peers ao ESLint 9.
+- Jest executa a API como processo Node compilado, evitando ciclo ESM entre a VM do Jest e Throttler/Nest 12. O runtime e banco são reais.
+- Node e pnpm existentes foram mantidos. Docker Desktop foi iniciado e a CLI gh 2.106.0 foi instalada para abrir o PR.
+- A credencial Git existente foi validada para a API GitHub em memória, sem salvar ou exibir token; não é necessário novo login.
+- Scripts de build de ferramentas foram explicitamente permitidos no pnpm; telemetria opcional scarf bloqueada. A versão de Testing Library aprovada recebeu exceção exata ao prazo mínimo de publicação do pnpm.
+
+## Pendências de aceite
+
+- CI remoto passou em [46803035896](https://github.com/tavysmikael/the-bible/actions/runs/46803035896), incluindo bundle Android, Expo Doctor e conferência de dependências. Os ajustes finais de ignorados e documentação também passam pelo mesmo workflow antes da entrega.
+- Abrir o app em Expo Go físico na rede local e confirmar “API conectada”. Não há dispositivo acessível ao agente; bundle e testes não substituem esse aceite.
+- Parar para validação do usuário. Não iniciar Fase 1 nem mesclar antes da validação.
+
+## Autorizações posteriores ao briefing
+
+O briefing foi preservado literalmente. Na conversa, o usuário aceitou `the-bible` como nome e autorizou usar o repositório existente como base do recomeço, preservando arquivos até aprovar exclusões. Também autorizou instalações e atualizações necessárias. A aprovação do plano de cada fase continua obrigatória.
+
+## Preservação do trabalho existente
+
+- A pasta original continua na branch `fix/mobile-auth-books-and-layout`, com alteração preexistente em `docker-compose.yml`. Não modificar nem incluir essa alteração nos commits da fase.
+- Como o Git recusou trocar essa pasta para `main`, foi criado um worktree em `.worktrees/fase-0-fundacao`, relativo à raiz original. Executar os comandos da nova fase nesse worktree.
+- O Git e o pnpm funcionam fora do sandbox. O erro de `xcrun` observado dentro do sandbox não comprova falha de instalação das Command Line Tools.
+- Há cópias não rastreadas do briefing e de CLAUDE.md na pasta original. Não apagá-las sem autorização.
+- Não apagar branches, histórico Git ou volumes. Não executar migrações contra o banco legado. Usar banco e volume novos, com nomes próprios.
+
+## Plano aprovado da Fase 0 (registro da preparação)
+
+### Resultado funcional
+
+App aberto no Expo Go atual, mostrando “API conectada” ao consumir `GET /health` com contrato validado. A API expõe `/health` (processo vivo), `/ready` (consulta real ao PostgreSQL; 503 se indisponível) e `/docs`. O app oferece estados de carregamento, falha e nova tentativa, strings em pt-BR via i18n, atribuição BLIVRE visível e controles acessíveis.
+
+### Arquivos e responsabilidades
+
+- Raiz: `package.json`, `pnpm-workspace.yaml`, `pnpm-lock.yaml`, `tsconfig.base.json`, `eslint.config.ts`, configurações de Prettier, commitlint e lint-staged em TypeScript ou JSON; `.husky/pre-commit`, `.husky/commit-msg`, `.gitignore`, `docker-compose.yml`, `README.md`.
+- `apps/api`: pacote NestJS novo, `src/main.ts`, módulo raiz, configuração Zod, logger Pino com redação de informações sensíveis, Helmet, limitação de requisições, validação Standard Schema/Zod nativa do Nest 12, filtro de exceções e módulos de saúde/Prisma; `prisma/schema.prisma`, `prisma.config.ts`, testes unitários/de integração, `.env.example`, `Dockerfile` multi-stage.
+- `apps/mobile`: projeto Expo gerado com create-expo-app em pasta temporária e portado seletivamente, sem sobrescrever diretórios ocupados; `app.json`, `src/app/_layout.tsx`, tela inicial, cliente HTTP tipado, resolvedor do host da API, configuração Zod, i18n, testes e `.env.example`. Configurações de ferramentas em TS/JSON, sem arquivos-fonte JS/JSX.
+- `packages/contracts`: schemas de saúde, prontidão e erro; tipos derivados; testes de validação. A API e o app importam o mesmo contrato, e o app valida a resposta em tempo de execução.
+- `packages/bible-data`: estrutura inicial, licença e preservação dos 66 JSONs BLIVRE com conferência de contagem e conteúdo; geração SQLite permanece na Fase 2.
+- `tools`: verificações auxiliares em TypeScript, incluindo proibição de fontes JS/JSX e de `any` explícito no código novo.
+- `.github/workflows/ci.yml`: instalação com lockfile congelado, cache pnpm, typecheck, lint, testes e PostgreSQL de teste. `.github/dependabot.yml`: atualizações semanais.
+- Documentação: atualizar este progresso, criar `adr/0001-stack.md`, `learning/fase-0.md` e atualizar README.
+
+### Versões conferidas
+
+Consulta à documentação oficial e aos metadados do registro npm em 01–02/12/2026. Fixar versões diretas e registrar as resoluções transitivas no lockfile. Para módulos Expo, a matriz do SDK prevalece sobre o `latest` do pacote individual.
+
+| Grupo                        | Versões propostas                                                                                                                                    |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Ambiente                     | Node.js 24.20.0 e pnpm 11.24.0, já instalados; sem atualização global necessária                                                                     |
+| TypeScript                   | 6.0.3; Swagger aceita TS 5/6, typescript-eslint exige <6.1, portanto não usar TS 7.0.2 agora                                                         |
+| Gerador e runtime mobile     | create-expo-app 5.0.0; Expo 58.1.0; React 19.3.0; React Native 0.88.1                                                                                |
+| Router e módulos Expo        | expo-router 58.0.33; expo-constants 58.0.16; expo-linking 58.0.17; expo-localization 58.0.5; expo-status-bar 58.0.5                                  |
+| Dependências nativas básicas | react-native-safe-area-context 5.11.1; react-native-screens 4.30.1; versões confirmadas na matriz oficial do SDK 58                                  |
+| Dados do servidor no app     | @tanstack/react-query 5.108.4; sem dependência nativa adicional para a chamada de saúde                                                              |
+| Idioma e contrato            | i18next 27.2.10; react-i18next 18.0.3; Zod 4.6.7                                                                                                     |
+| API                          | NestJS core 12.6.3; @nestjs/config 12.1.1; @nestjs/swagger 12.1.3; @nestjs/throttler 6.8.0; alinhar common/platform-express/testing à versão do core |
+| Logs e cabeçalhos            | pino 10.4.0; pino-http 11.0.0; helmet 8.3.0; integração ao LoggerService do Nest                                                                     |
+| Persistência servidor        | prisma, @prisma/client e @prisma/adapter-pg 7.10.1; pg 8.23.1; PostgreSQL 18.7 com imagem fixada                                                     |
+| Lint e formato               | ESLint 10.16.0; typescript-eslint 8.74.0; eslint-config-expo 58.0.4; Prettier 3.10.1                                                                 |
+| Hooks                        | Husky 9.1.7; lint-staged 17.6.3; @commitlint/cli e @commitlint/config-conventional 21.3.0                                                            |
+| Testes                       | Jest 30.5.2; jest-expo 58.0.16; @testing-library/react-native 14.1.1; ts-jest 29.4.15 para API, que declara suporte a Jest 30 e TS <7                |
+
+O Prisma 8 está em RC, inclusive no dist-tag `latest`: usar explicitamente a versão 7.10.1 estável. Configuração, geração do cliente e adapter seguem a documentação v7. PostgreSQL 18.7 é uma linha suportada; não migrar o banco legado nem reutilizar seu volume.
+
+Drawer e Tabs foram conferidos, mas a casca completa fica na Fase 1. A matriz SDK 58 fixa Reanimated 4.7.1, Worklets 0.13.0 e Gesture Handler ~3.3.0 para essa navegação; não instalar os `latest` nativos (4.8.0/0.14.1/3.5.1). Bottom sheet, Zustand, formulários, Drizzle e recursos futuros serão conferidos novamente na fase em que entrarem.
+
+### Decisões propostas para ADR
+
+- pnpm workspaces sem Nx; sem Kafka ou app web no produto novo.
+- StyleSheet e tokens: evitar configuração e dependências extras de NativeWind, Unistyles e Tamagui para a identidade visual e a exigência do Expo Go.
+- Contratos Zod compartilhados, validação em ambas as pontas e integração Standard Schema do Nest 12; evitar adaptador adicional de validação sem necessidade.
+- Cliente usa `fetch`, com timeout e validação; TanStack Query gerencia estado da requisição. Em desenvolvimento, derivar origem de `Constants.expoConfig.hostUri`, substituindo a porta pela porta da API; `EXPO_PUBLIC_API_URL` tem prioridade. Sem host utilizável, apresentar erro de configuração. Túnel do Metro não publica a API: nesse caso exigir URL explícita.
+- i18n e acessibilidade desde a tela inicial, mesmo antes do design system completo.
+- strict, noUncheckedIndexedAccess e exactOptionalPropertyTypes; regras contra `any` explícito e operações inseguras. Configuração de módulos separada para Metro e Node.
+
+### Remoções propostas — dependem de aprovação explícita
+
+Para recomeçar no repositório existente e cumprir “sem JS/JSX”, propor remover da nova branch o app web (`apps/web/`), suíte antiga (`apps/api-e2e/`), cliente antigo (`libs/api-client/`), configuração Nx (`nx.json`) e substituir o conteúdo antigo de `apps/api/` pela API nova, incluindo a remoção de seu `webpack.config.js` e `project.json`. Antes de remover o cliente antigo, portar ou preservar o parser e seus testes em `packages/bible-data`. Preservar `prisma/`, seus JSONs, migrações e scripts como referência nesta fase; não executá-los como parte do produto novo. Sua substituição/remoção futura exige autorização própria. A versão anterior de todos os arquivos rastreados continua no histórico Git. A pasta original com a alteração local não será modificada por essas remoções no worktree.
+
+O “ok” ao plano deve incluir aprovação dessas remoções; se não incluir, esclarecer antes de executá-las. Não há autorização para apagar volumes, bancos, branches ou reescrever histórico.
+
+### Comandos planejados (somente após aprovação)
+
+1. Gerar referência em pasta temporária: `pnpm dlx create-expo-app@5.0.0 <pasta-temporaria> --template default@sdk-58 --no-install`; portar apenas os arquivos necessários para `apps/mobile`.
+2. Instalar dependências fixadas com pnpm; usar `pnpm --dir apps/mobile exec expo install ...` para os módulos Expo e conferir a matriz. Preparar Husky com `pnpm exec husky init`.
+3. Gerar cliente Prisma da API e carregar ambiente validado, sem operações contra banco legado.
+4. Subir o PostgreSQL isolado com `docker compose up -d`; iniciar `pnpm dev:api` e `pnpm dev:mobile` em terminais separados. Documentar configuração inicial de ambiente e como obter senhas locais sem commitá-las.
+5. Executar `pnpm typecheck`, `pnpm lint`, `pnpm test` e `pnpm format --check`; no app executar `npx expo-doctor` e `npx expo install --check`.
+6. Validar configuração inválida, contrato inesperado, indisponibilidade do banco (503 em `/ready`), host automático/override e estados da tela. Fazer bundle Android e validar em Expo Go físico; se não houver dispositivo acessível, registrar essa validação como pendente, sem alegar aceite completo.
+7. Conferir instalação limpa e CI, atualizar documentação/learning/ADR, criar commits convencionais, enviar a branch e abrir PR para main. Parar ao fim para validação; não iniciar Fase 1 nem mesclar o PR antes dessa validação.
+
+### Fontes oficiais consultadas
+
+- [SDK 58 e Expo Go](https://expo.dev/sdk/58), [Expo Go atual](https://expo.dev/go), [matriz do SDK 58](https://raw.githubusercontent.com/expo/expo/sdk-58/packages/expo/bundledNativeModules.json).
+- [Instalação do Router](https://docs.expo.dev/router/installation/), [Drawer](https://docs.expo.dev/router/advanced/drawer/), [monorepos](https://docs.expo.dev/guides/monorepos/), [Constants](https://docs.expo.dev/versions/v58.0.0/sdk/constants/), [Localization](https://docs.expo.dev/versions/v58.0.0/sdk/localization/), [testes Expo](https://docs.expo.dev/develop/unit-testing/).
+- [Migração NestJS 12](https://docs.nestjs.com/migration-guide), [validação Standard Schema](https://docs.nestjs.com/techniques/validation), [Zod 4](https://zod.dev/).
+- [Status de releases Prisma](https://www.prisma.io/docs/orm/release-status), [upgrade e configuração Prisma 7](https://www.prisma.io/docs/guides/upgrade-prisma-orm/v7), [drivers v7](https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/database-drivers), [versões PostgreSQL](https://www.postgresql.org/support/versioning/).
+- [TypeScript 6](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-6-0.html), [ESLint flat config](https://eslint.org/docs/latest/use/configure/configuration-files), [pnpm](https://pnpm.io/installation), [TanStack Query no React Native](https://tanstack.com/query/latest/docs/framework/react/react-native).
+- Versões exatas e peer dependencies conferidas diretamente nos metadados publicados pelos mantenedores em `registry.npmjs.org`; essa consulta não instalou pacotes.
+
+## Próximo passo
+
+Concluir as pendências de validação acima, abrir o PR da Fase 0 e parar para o usuário validar no Expo Go. A Fase 1 exige novo plano e novo “ok”.

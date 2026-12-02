@@ -1,5 +1,15 @@
-# Add files here to ignore them from prettier formatting
-/dist
-/coverage
-/.nx/cache
-/.nx/workspace-data
+node_modules
+.vscode
+dist
+coverage
+.expo
+**/expo-env.d.ts
+apps/api/src/generated
+prisma
+prisma.config.ts
+packages/bible-data/data
+packages/bible-data/reference
+packages/bible-data/LICENSES.md
+docs/BRIEFING.md
+docs/LICENSES.md
+pnpm-lock.yaml

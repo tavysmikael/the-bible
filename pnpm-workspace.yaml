@@ -1,16 +1,17 @@
-autoInstallPeers: true
+packages:
+  - apps/api
+  - apps/mobile
+  - packages/*
+
 allowBuilds:
   '@parcel/watcher': false
-  nx: true
-  unrs-resolver: false
-  "@nestjs/core": false
+  '@scarf/scarf': false
   '@swc/core': true
-  sharp: true
   esbuild: true
-  msgpackr-extract: true
-  workerd: true
+  '@nestjs/core': true
   '@prisma/engines': true
   prisma: true
-  '@prisma/client': true
-  bcrypt: true
-  '@scarf/scarf': true
+  unrs-resolver: true
+
+minimumReleaseAgeExclude:
+  - '@testing-library/react-native@14.1.1'

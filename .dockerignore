@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/.expo
+**/coverage
+apps/api/src/generated
+.git
+.worktrees
+prisma
+prisma.config.ts
+apps/mobile
+docs
+packages/bible-data
