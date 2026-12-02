@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Bíblia de Bolso",
+    "slug": "biblia-de-bolso",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "bibliadebolso",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router", "expo-localization"],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.bibliadebolso.app"
+    }
+  }
+}

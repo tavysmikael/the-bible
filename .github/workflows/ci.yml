@@ -1,0 +1,53 @@
+name: CI
+on:
+  push:
+    branches: [main, feat/fase-0-fundacao]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      HUSKY: '0'
+      NODE_ENV: test
+      DATABASE_URL: postgresql://biblia:test-only@localhost:5432/biblia_test
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_USER: biblia
+          POSTGRES_DB: biblia_test
+          POSTGRES_PASSWORD: test-only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U biblia -d biblia_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.24.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.20.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm --filter @biblia/mobile export:android
+      - run: npx expo-doctor
+        working-directory: apps/mobile
+      - run: npx expo install --check
+        working-directory: apps/mobile

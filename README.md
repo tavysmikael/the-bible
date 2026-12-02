@@ -1,96 +1,92 @@
-# TheBible
+# Bíblia de Bolso
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+App mobile de Bíblia em português, com foco em leitura offline e continuidade de leitura. Projeto de portfólio com lançamento planejado para 2027.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+**Fase 0:** monorepo, contratos tipados, API com PostgreSQL e app Expo que verifica a conexão. Leitor, histórico, estudo e IA serão construídos nas fases seguintes. Veja o [briefing integral](docs/BRIEFING.md), o [progresso](docs/PROGRESS.md) e a [decisão de arquitetura](docs/adr/0001-stack.md).
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+## Começar
 
-## Run tasks
-
-To run tasks with Nx use:
+Requisitos: Node **24.20.0**, pnpm **11.24.0**, Docker Desktop iniciado e Expo Go atual no celular (SDK **58**). Não é necessário instalar Android Studio ou Xcode para abrir no celular.
 
 ```sh
-npx nx <target> <project-name>
+git clone https://github.com/tavysmikael/the-bible.git
+cd the-bible
+git switch feat/fase-0-fundacao
+pnpm install
+docker compose up -d
+pnpm dev:api
 ```
 
-For example:
+Em outro terminal, na mesma pasta:
 
 ```sh
-npx nx build myproject
+pnpm dev:mobile
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+Abra o QR code pelo Expo Go. Celular e computador devem estar na mesma rede. A tela inicial mostra **API conectada** depois de receber e validar a resposta. Se falhar, verifique a rede, o firewall e se a API está iniciada. A API escuta em `0.0.0.0:3000`; o PostgreSQL é publicado somente em `127.0.0.1:54329`.
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+O primeiro `pnpm install` gera uma senha aleatória no arquivo local de ambiente da raiz e a URL correspondente no ambiente local da API. Esses arquivos são ignorados pelo Git e criados com permissão restrita. Reinstalações preservam credenciais existentes. Exemplos estão em [.env.example](.env.example), [API](apps/api/.env.example) e [mobile](apps/mobile/.env.example). Nunca copie uma chave de IA para o app.
 
-## Add new projects
+O app deriva o host da API de `Constants.expoConfig.hostUri`. Para túnel, outra porta ou API remota, defina `EXPO_PUBLIC_API_URL` no ambiente local do mobile e reinicie Metro. Esse endereço é público; segredos pertencem somente à API. No bundle de produção, uma URL explícita é obrigatória.
 
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
+Se você está usando a pasta de trabalho preparada pelo agente, execute os comandos em `.worktrees/fase-0-fundacao`. A pasta original permanece preservada na branch anterior.
 
-To install a new plugin you can use the `nx add` command. Here's an example of adding the React plugin:
-```sh
-npx nx add @nx/react
-```
+## Estrutura
 
-Use the plugin's generator to create new projects. For example, to create a new React app or library:
+| Pacote                                     | Responsabilidade                                          |
+| ------------------------------------------ | --------------------------------------------------------- |
+| [apps/mobile](apps/mobile)                 | Expo Router, tela inicial, i18n e cliente tipado          |
+| [apps/api](apps/api)                       | NestJS, configuração validada, logs, segurança e saúde    |
+| [packages/contracts](packages/contracts)   | Schemas Zod e tipos compartilhados                        |
+| [packages/bible-data](packages/bible-data) | BLIVRE preservada, parser e slugs                         |
+| [tools](tools)                             | Preparação local, desenvolvimento e verificação de fontes |
+| [docs](docs)                               | Briefing, progresso, ADRs e aprendizado                   |
 
-```sh
-# Generate an app
-npx nx g @nx/react:app demo
+A pasta [prisma](prisma) na raiz é referência histórica, fora dos comandos do produto novo. O schema ativo está na [API](apps/api/prisma/schema.prisma). Nenhum comando da Fase 0 aplica as migrações antigas ou acessa o volume legado.
 
-# Generate a library
-npx nx g @nx/react:lib some-lib
-```
+## API
 
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
+| Caminho       | Comportamento                                                |
+| ------------- | ------------------------------------------------------------ |
+| `GET /health` | `200` se o processo responde                                 |
+| `GET /ready`  | `200` após consulta real ao banco; `503` quando indisponível |
+| `/docs`       | Swagger                                                      |
+| `/docs-json`  | OpenAPI                                                      |
 
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Set up CI!
-
-### Step 1
-
-To connect to Nx Cloud, run the following command:
-
-```sh
-npx nx connect
-```
-
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Step 2
-
-Use the following command to configure a CI workflow for your workspace:
+Erros públicos seguem o [contrato compartilhado](packages/contracts/src/index.ts). Logs são JSON, com requestId, sem corpo de requisição, cabeçalhos ou credenciais. O Dockerfile multi-stage roda como usuário não privilegiado:
 
 ```sh
-npx nx g ci-workflow
+docker build -f apps/api/Dockerfile -t biblia-api:fase-0 .
 ```
 
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+A imagem requer `DATABASE_URL` fornecida no ambiente do servidor. Ela não contém o ambiente local. O Compose desta fase sobe somente PostgreSQL, para manter o fluxo de desenvolvimento solicitado.
 
-## Install Nx Console
+## Qualidade
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+```sh
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm format:check
+pnpm build
+pnpm --filter @biblia/mobile export:android
+```
 
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Os testes da API **precisam do PostgreSQL iniciado**. Eles sobem servidores em portas temporárias e verificam prontidão real, indisponibilidade do banco, validação, limites e OpenAPI. Os testes mobile cobrem o cliente, host automático, estados da tela e recuperação de erro. Os JSONs BLIVRE são comparados byte a byte com a fonte preservada.
 
-## Useful links
+No diretório do mobile:
 
-Learn more:
+```sh
+npx expo-doctor
+npx expo install --check
+```
 
-- [Learn more about this workspace setup](https://nx.dev/getting-started/intro#learn-nx?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Hooks executam lint-staged e validam Conventional Commits. GitHub Actions repete tipos, lint, testes e build com PostgreSQL de teste. Dependabot verifica atualizações semanalmente; atualizações de módulos nativos devem respeitar a matriz do SDK Expo.
 
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Aprender e contribuir
+
+Leia o [material da Fase 0](docs/learning/fase-0.md). Cada fase tem branch e PR próprios e só começa após aprovação do plano. O PR é revisado antes de avançar ou mesclar. Não apague bancos, volumes ou branches sem autorização.
+
+## Conteúdo bíblico
+
+**Bíblia Livre (BLIVRE), variante TR. Autores: Diego Santos, Mario Sérgio e Marco Teles. Licença CC BY 3.0 BR.** A atribuição já está visível na tela inicial. Consulte [licenças e fontes](docs/LICENSES.md).
