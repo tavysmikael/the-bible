@@ -3,6 +3,7 @@ node_modules
 dist
 coverage
 .expo
+**/expo-env.d.ts
 apps/api/src/generated
 prisma
 prisma.config.ts

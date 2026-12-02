@@ -42,7 +42,7 @@
 
 ## Pendências de aceite
 
-- Observar a conclusão do CI remoto do PR e registrar resultado (tipos, lint, formatação, testes e build da primeira execução já passaram; bundle/checks Expo estavam em execução na última consulta).
+- CI remoto passou em [46803035896](https://github.com/tavysmikael/the-bible/actions/runs/46803035896), incluindo bundle Android, Expo Doctor e conferência de dependências. Os ajustes finais de ignorados e documentação também passam pelo mesmo workflow antes da entrega.
 - Abrir o app em Expo Go físico na rede local e confirmar “API conectada”. Não há dispositivo acessível ao agente; bundle e testes não substituem esse aceite.
 - Parar para validação do usuário. Não iniciar Fase 1 nem mesclar antes da validação.
 
