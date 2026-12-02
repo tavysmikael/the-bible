@@ -27,8 +27,8 @@ aplicativo **The Bible**, acessível pelos usuários, por exemplo em:
 
 ### Texto de atribuição
 
-> Bíblia Livre (BLIVRE), variante TR.  
-> Autores: Diego Santos, Mario Sérgio e Marco Teles.  
+> Bíblia Livre (BLIVRE), variante TR.
+> Autores: Diego Santos, Mario Sérgio e Marco Teles.
 > Utilizada sob a licença Creative Commons Atribuição 3.0 Brasil (CC BY 3.0 BR).
 
 Fontes:

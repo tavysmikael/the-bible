@@ -7,4 +7,3 @@ export default defineConfig({
   // Generation needs no database or credentials; runtime validates the URL.
   ...(process.env['DATABASE_URL'] ? { datasource: { url: process.env['DATABASE_URL'] } } : {}),
 });
-

@@ -15,4 +15,3 @@ COPY --from=build --chown=node:node /runtime ./
 USER node
 EXPOSE 3000
 CMD ["node", "dist/main.js"]
-

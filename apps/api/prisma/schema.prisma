@@ -6,4 +6,3 @@ datasource db {
   provider = "postgresql"
 }
 // Domain tables enter through additive migrations in their own phases.
-
