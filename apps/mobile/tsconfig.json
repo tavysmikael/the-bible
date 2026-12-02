@@ -7,7 +7,7 @@
     "noImplicitOverride": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "types": ["jest", "react"],
+    "types": ["expo/types", "jest", "react"],
     "resolveJsonModule": true
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]

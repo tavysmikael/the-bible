@@ -5,7 +5,7 @@
 - Etapa preliminar concluída: briefing original em [BRIEFING.md](BRIEFING.md) e instrução em [CLAUDE.md](../CLAUDE.md).
 - Commit inicial: `3e1c1d8`, `docs: adiciona briefing do projeto`, enviado a `origin/main`.
 - Branch: `feat/fase-0-fundacao`. O usuário aprovou o plano e as remoções propostas em 02/12/2026.
-- Implementação da Fase 0 pronta; em preparação final de commit, instalação limpa e PR. Aceite em Expo Go físico ainda pendente.
+- Implementação da Fase 0 pronta; commits enviados e [PR #17](https://github.com/tavysmikael/the-bible/pull/17) aberto em rascunho. Aceite em Expo Go físico ainda pendente.
 
 ## Realizado na Fase 0
 
@@ -27,7 +27,9 @@
 - `npx expo-doctor`: 20/20 checks; `npx expo install --check`: dependências compatíveis.
 - `pnpm --filter @biblia/mobile export:android`: bundle Android/Hermes gerado com sucesso.
 - `pnpm peers check`: sem incompatibilidades.
-- Imagem Docker multi-stage construída; primeira execução respondeu health/ready, como usuário não root e sem .env embutido.
+- Imagem Docker multi-stage final construída e executada: o próprio cliente tipado mobile validou health, ready respondeu 200, runtime não root e sem .env embutido.
+- Clone limpo com instalação congelada validado, sem reutilizar node_modules; typecheck, lint, formatação e os 18 testes passaram nessa cópia.
+- Comandos de desenvolvimento iniciados e conferidos: API responde health/ready na porta 3000; Metro usa Expo Go em `exp://192.168.1.5:8081`. O endereço é desta sessão e pode mudar em outra rede.
 - Contraste calculado: texto principal sobre papel 14,12:1; texto secundário sobre papel 5,60:1 e sobre cartão 5,13:1. Alvo do botão 48 px, textos escaláveis e status com anúncio de acessibilidade. Auditoria real com leitor de tela fica registrada como pendente.
 
 ## Ajustes justificados durante implementação
@@ -40,8 +42,7 @@
 
 ## Pendências de aceite
 
-- Confirmar instalação de clone limpo e execução da versão final da imagem.
-- Abrir PR, observar CI remoto e registrar resultado.
+- Observar a conclusão do CI remoto do PR e registrar resultado (tipos, lint, formatação, testes e build da primeira execução já passaram; bundle/checks Expo estavam em execução na última consulta).
 - Abrir o app em Expo Go físico na rede local e confirmar “API conectada”. Não há dispositivo acessível ao agente; bundle e testes não substituem esse aceite.
 - Parar para validação do usuário. Não iniciar Fase 1 nem mesclar antes da validação.
 
