@@ -4,8 +4,8 @@
 
 - Etapa preliminar concluída: briefing original em [BRIEFING.md](BRIEFING.md) e instrução em [CLAUDE.md](../CLAUDE.md).
 - Commit inicial: `3e1c1d8`, `docs: adiciona briefing do projeto`, enviado a `origin/main`.
-- Branch: `feat/fase-0-fundacao`. O usuário aprovou o plano e as remoções propostas em 02/12/2026.
-- Fase 0 aceita pelo usuário em 07/12/2026: confirmou que o app está funcionando e autorizou avançar ao planejamento da Fase 1. [PR #17](https://github.com/tavysmikael/the-bible/pull/17) em fechamento para integração à main.
+- Branch atual: `feat/fase-1-design-system`, criada a partir da main integrada. A branch da Fase 0 foi preservada.
+- Fase 0 aceita pelo usuário em 07/12/2026: confirmou que o app está funcionando e autorizou avançar ao planejamento da Fase 1. [PR #17](https://github.com/tavysmikael/the-bible/pull/17) integrado à main em da05cc9, com CI verde no head e34ecb2 ([execução](https://github.com/tavysmikael/the-bible/actions/runs/47838230426)).
 
 ## Realizado na Fase 0
 
@@ -137,4 +137,4 @@ O “ok” ao plano deve incluir aprovação dessas remoções; se não incluir,
 
 ## Próximo passo
 
-Integrar o PR #17 após os checks, criar feat/fase-1-design-system a partir da main atualizada e apresentar o plano de design system e navegação. A Fase 1 exige novo plano e novo “ok” antes de código ou instalações.
+Aguardar aprovação explícita do [plano da Fase 1](PLANO-FASE-1.md), que detalha arquivos, comandos, versões verificadas, compatibilidade Expo Go e critérios de aceite. Nenhum código ou dependência da Fase 1 foi implementado ou instalado. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.
