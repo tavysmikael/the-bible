@@ -1,0 +1,48 @@
+{
+  "name": "@biblia/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo-router/entry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "typecheck": "tsc --noEmit",
+    "test": "jest --runInBand",
+    "export:android": "expo export --platform android"
+  },
+  "dependencies": {
+    "@biblia/contracts": "workspace:*",
+    "@tanstack/react-query": "5.108.4",
+    "expo": "58.1.1",
+    "expo-constants": "58.0.16",
+    "expo-linking": "58.0.17",
+    "expo-localization": "58.0.5",
+    "expo-router": "58.0.34",
+    "expo-status-bar": "58.0.5",
+    "i18next": "27.2.10",
+    "react": "19.3.0",
+    "react-i18next": "18.0.3",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "5.11.1",
+    "react-native-screens": "4.30.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@testing-library/react-native": "14.1.1",
+    "@types/jest": "30.0.0",
+    "@types/react": "19.3.0",
+    "jest": "30.5.2",
+    "jest-expo": "58.0.16"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "testMatch": [
+      "<rootDir>/src/**/*.test.ts",
+      "<rootDir>/src/**/*.test.tsx"
+    ],
+    "transformIgnorePatterns": [
+      "node_modules/(?!(.pnpm|(jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|react-native-screens|react-native-safe-area-context|standard-navigation))"
+    ]
+  }
+}

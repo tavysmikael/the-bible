@@ -1,15 +1,20 @@
+name: biblia-de-bolso-foundation
 services:
   postgres:
-    image: postgres:16
-    restart: always
+    image: postgres:18.7
+    restart: unless-stopped
     environment:
       POSTGRES_USER: biblia
-      POSTGRES_PASSWORD: biblia123
-      POSTGRES_DB: biblia_db
+      POSTGRES_DB: biblia
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Execute pnpm install para gerar o ambiente local}
     ports:
-      - '5432:5432'
+      - '127.0.0.1:54329:5432'
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-
+      - biblia_foundation_pg:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U biblia -d biblia']
+      interval: 5s
+      timeout: 3s
+      retries: 15
 volumes:
-  postgres_data:
+  biblia_foundation_pg:
