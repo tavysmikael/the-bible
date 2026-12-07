@@ -12,6 +12,14 @@ export function isOffline(state: {
 }) {
   return state.isConnected === false || state.isInternetReachable === false;
 }
+export function onlineStatus(state: {
+  isConnected: boolean | null;
+  isInternetReachable: boolean | null;
+}): boolean | undefined {
+  if (isOffline(state)) return false;
+  if (state.isConnected === true || state.isInternetReachable === true) return true;
+  return undefined;
+}
 export function ConnectivityProvider({ children }: PropsWithChildren) {
   const state = useNetInfo();
   return <Context value={isOffline(state)}>{children}</Context>;

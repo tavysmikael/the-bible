@@ -1,7 +1,7 @@
 import '../i18n';
 import { useNetInfo, NetInfoStateType } from '@react-native-community/netinfo';
 import { render, screen } from '@testing-library/react-native';
-import { ConnectivityProvider, OfflineBanner, isOffline } from './connectivity';
+import { ConnectivityProvider, OfflineBanner, isOffline, onlineStatus } from './connectivity';
 
 jest.mock('@react-native-community/netinfo', () => ({
   NetInfoStateType: { none: 'none', unknown: 'unknown' },
@@ -9,6 +9,9 @@ jest.mock('@react-native-community/netinfo', () => ({
 }));
 it('não confunde conectividade desconhecida com offline', () => {
   expect(isOffline({ isConnected: null, isInternetReachable: null })).toBe(false);
+  expect(onlineStatus({ isConnected: null, isInternetReachable: null })).toBeUndefined();
+  expect(onlineStatus({ isConnected: null, isInternetReachable: false })).toBe(false);
+  expect(onlineStatus({ isConnected: null, isInternetReachable: true })).toBe(true);
   expect(isOffline({ isConnected: true, isInternetReachable: null })).toBe(false);
   expect(isOffline({ isConnected: false, isInternetReachable: null })).toBe(true);
   expect(isOffline({ isConnected: true, isInternetReachable: false })).toBe(true);

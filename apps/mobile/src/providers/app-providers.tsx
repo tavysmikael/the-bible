@@ -19,7 +19,7 @@ import { createPreferencesStore } from '../stores/preferences-store';
 import { preferencesStorage } from '../storage/preferences-storage';
 import { ThemeProvider } from '../design-system/theme-provider';
 import { PreferencesProvider } from './preferences-context';
-import { ConnectivityProvider } from './connectivity';
+import { ConnectivityProvider, onlineStatus } from './connectivity';
 import { withDeadline } from './boot';
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -60,8 +60,8 @@ export function AppProviders({ children }: PropsWithChildren) {
   useEffect(() => {
     onlineManager.setEventListener((setOnline) =>
       NetInfo.addEventListener((state) => {
-        if (state.isConnected !== null)
-          setOnline(state.isConnected && state.isInternetReachable !== false);
+        const online = onlineStatus(state);
+        if (online !== undefined) setOnline(online);
       }),
     );
     return () => onlineManager.setEventListener(() => () => undefined);

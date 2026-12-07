@@ -27,9 +27,11 @@
 - API local responde /health e /ready com 200; PostgreSQL isolado está disponível. API e Metro foram iniciados para a revisão: porta 3000 e porta 8082. Expo Go nesta rede: exp://192.168.1.5:8082; o IP pode mudar.
 - Nenhum arquivo do checkout antigo, banco legado, branch ou volume foi apagado. A única relocação foi a rota inicial para o grupo das Tabs.
 
+- CI passou no commit c57877d em [47850643099](https://github.com/tavysmikael/the-bible/actions/runs/47850643099), incluindo instalação congelada, tipos, lint, formatação, testes, builds e verificações Expo. O resultado vigente de cada push fica no [PR #23](https://github.com/tavysmikael/the-bible/pull/23).
+- Revisão final cobriu também o caso NetInfo com conexão desconhecida e alcance da internet confirmado: o banner e a pausa/retomada das consultas agora usam a mesma interpretação. Tipos, lint e os 28 testes mobile passaram após o ajuste.
+
 ### Pendências para o aceite
 
-- CI do head final: consultar o PR #23; registrar o resultado antes de encerrar a entrega.
 - O usuário precisa validar no Expo Go físico: temas/fontes e persistência após encerramento real, SQLite real, quatro abas, todos os destinos, modo avião e painéis. Gestos e foco com TalkBack/VoiceOver não foram executados pelo agente em um dispositivo.
 - Aparência da splash em release e auditoria completa de acessibilidade/desempenho seguem as fases previstas. O Go não reproduz toda a splash de release.
 
