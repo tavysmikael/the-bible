@@ -1,6 +1,6 @@
 # Plano da Fase 1 — design system e navegação
 
-Estado: proposta para aprovação. Nenhuma dependência ou código da Fase 1 será instalado ou implementado antes do novo “ok”. Versões e documentação conferidas em 07/12/2026.
+Estado: aprovado pelo usuário com “ok” em 07/12/2026. Implementação autorizada nesta branch. Versões e documentação conferidas em 07/12/2026; decisões finais e desvios justificados no ADR 0002.
 
 ## Entrega funcional
 

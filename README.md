@@ -2,7 +2,7 @@
 
 App mobile de Bíblia em português, com foco em leitura offline e continuidade de leitura. Projeto de portfólio com lançamento planejado para 2027.
 
-**Fase 0:** monorepo, contratos tipados, API com PostgreSQL e app Expo que verifica a conexão. Leitor, histórico, estudo e IA serão construídos nas fases seguintes. Veja o [briefing integral](docs/BRIEFING.md), o [progresso](docs/PROGRESS.md) e a [decisão de arquitetura](docs/adr/0001-stack.md).
+**Fase 1:** fundação tipada com API/PostgreSQL, três temas, fontes e preferências locais, componentes acessíveis e navegação Drawer + Tabs. Leitor, histórico, estudo e IA serão construídos nas fases seguintes. Veja o [briefing integral](docs/BRIEFING.md), o [progresso](docs/PROGRESS.md) e a [decisão de arquitetura](docs/adr/0001-stack.md).
 
 ## Começar
 
@@ -11,7 +11,7 @@ Requisitos: Node **24.20.0**, pnpm **11.24.0**, Docker Desktop iniciado e Expo G
 ```sh
 git clone https://github.com/tavysmikael/the-bible.git
 cd the-bible
-git switch feat/fase-0-fundacao
+git switch feat/fase-1-design-system
 pnpm install
 docker compose up -d
 pnpm dev:api
@@ -31,16 +31,22 @@ O app deriva o host da API de `Constants.expoConfig.hostUri`. Para túnel, outra
 
 Se você está usando a pasta de trabalho preparada pelo agente, execute os comandos em `.worktrees/fase-0-fundacao`. A pasta original permanece preservada na branch anterior.
 
+## Aparência e navegação
+
+Abra o menu lateral para escolher Claro, Escuro, Pergaminho ou seguir o sistema. Em Fonte e Configurações, escolha EB Garamond, Lora ou Crimson Pro e ajuste tamanho/entrelinha. As escolhas são gravadas no userdata.db deste aparelho, sem conta ou internet. Cabeçalhos, abas e painéis acompanham as preferências e a escala do sistema.
+
+As abas Bíblia, Cici e Estudo e os destinos de histórico, progresso e login são placeholders explícitos. A leitura offline entra na Fase 2; nenhum histórico fictício é exibido. A atribuição BLIVRE aparece no Início e em Créditos e licença. Consulte o [ADR de design e persistência](docs/adr/0002-design-system-e-preferencias.md).
+
 ## Estrutura
 
-| Pacote                                     | Responsabilidade                                          |
-| ------------------------------------------ | --------------------------------------------------------- |
-| [apps/mobile](apps/mobile)                 | Expo Router, tela inicial, i18n e cliente tipado          |
-| [apps/api](apps/api)                       | NestJS, configuração validada, logs, segurança e saúde    |
-| [packages/contracts](packages/contracts)   | Schemas Zod e tipos compartilhados                        |
-| [packages/bible-data](packages/bible-data) | BLIVRE preservada, parser e slugs                         |
-| [tools](tools)                             | Preparação local, desenvolvimento e verificação de fontes |
-| [docs](docs)                               | Briefing, progresso, ADRs e aprendizado                   |
+| Pacote                                     | Responsabilidade                                               |
+| ------------------------------------------ | -------------------------------------------------------------- |
+| [apps/mobile](apps/mobile)                 | Expo Router, temas, preferências SQLite, i18n e cliente tipado |
+| [apps/api](apps/api)                       | NestJS, configuração validada, logs, segurança e saúde         |
+| [packages/contracts](packages/contracts)   | Schemas Zod e tipos compartilhados                             |
+| [packages/bible-data](packages/bible-data) | BLIVRE preservada, parser e slugs                              |
+| [tools](tools)                             | Preparação local, desenvolvimento e verificação de fontes      |
+| [docs](docs)                               | Briefing, progresso, ADRs e aprendizado                        |
 
 A pasta [prisma](prisma) na raiz é referência histórica, fora dos comandos do produto novo. O schema ativo está na [API](apps/api/prisma/schema.prisma). Nenhum comando da Fase 0 aplica as migrações antigas ou acessa o volume legado.
 
@@ -72,7 +78,7 @@ pnpm build
 pnpm --filter @biblia/mobile export:android
 ```
 
-Os testes da API **precisam do PostgreSQL iniciado**. Eles sobem servidores em portas temporárias e verificam prontidão real, indisponibilidade do banco, validação, limites e OpenAPI. Os testes mobile cobrem o cliente, host automático, estados da tela e recuperação de erro. Os JSONs BLIVRE são comparados byte a byte com a fonte preservada.
+Os testes da API **precisam do PostgreSQL iniciado**. Eles sobem servidores em portas temporárias e verificam prontidão real, indisponibilidade do banco, validação, limites e OpenAPI. Os testes mobile cobrem cliente, host, tela inicial, preferências, contraste, carregamento de fontes, offline, navegação, painéis e recuperação de erro. A tipagem gera as rotas pelo CLI oficial antes do tsc. Os JSONs BLIVRE são comparados byte a byte com a fonte preservada.
 
 No diretório do mobile:
 
@@ -85,7 +91,7 @@ Hooks executam lint-staged e validam Conventional Commits. GitHub Actions repete
 
 ## Aprender e contribuir
 
-Leia o [material da Fase 0](docs/learning/fase-0.md). Cada fase tem branch e PR próprios e só começa após aprovação do plano. O PR é revisado antes de avançar ou mesclar. Não apague bancos, volumes ou branches sem autorização.
+Leia o [material da Fase 0](docs/learning/fase-0.md), o [material da Fase 1](docs/learning/fase-1.md) e o [design e roteiro de validação](docs/DESIGN.md). Cada fase tem branch e PR próprios e só começa após aprovação do plano. O PR é revisado antes de avançar ou mesclar. Não apague bancos, volumes ou branches sem autorização.
 
 ## Conteúdo bíblico
 
