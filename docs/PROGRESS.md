@@ -5,7 +5,7 @@
 - Etapa preliminar concluída: briefing original em [BRIEFING.md](BRIEFING.md) e instrução em [CLAUDE.md](../CLAUDE.md).
 - Commit inicial: `3e1c1d8`, `docs: adiciona briefing do projeto`, enviado a `origin/main`.
 - Branch: `feat/fase-0-fundacao`. O usuário aprovou o plano e as remoções propostas em 02/12/2026.
-- Implementação da Fase 0 pronta; commits enviados e [PR #17](https://github.com/tavysmikael/the-bible/pull/17) aberto em rascunho. Aceite em Expo Go físico ainda pendente.
+- Fase 0 aceita pelo usuário em 07/12/2026: confirmou que o app está funcionando e autorizou avançar ao planejamento da Fase 1. [PR #17](https://github.com/tavysmikael/the-bible/pull/17) em fechamento para integração à main.
 
 ## Realizado na Fase 0
 
@@ -40,11 +40,11 @@
 - A credencial Git existente foi validada para a API GitHub em memória, sem salvar ou exibir token; não é necessário novo login.
 - Scripts de build de ferramentas foram explicitamente permitidos no pnpm; telemetria opcional scarf bloqueada. A versão de Testing Library aprovada recebeu exceção exata ao prazo mínimo de publicação do pnpm.
 
-## Pendências de aceite
+## Aceite da Fase 0
 
-- CI remoto passou em [46803035896](https://github.com/tavysmikael/the-bible/actions/runs/46803035896), incluindo bundle Android, Expo Doctor e conferência de dependências. Os ajustes finais de ignorados e documentação também passam pelo mesmo workflow antes da entrega.
-- Abrir o app em Expo Go físico na rede local e confirmar “API conectada”. Não há dispositivo acessível ao agente; bundle e testes não substituem esse aceite.
-- Parar para validação do usuário. Não iniciar Fase 1 nem mesclar antes da validação.
+- CI do último incremento passou em [46803659219](https://github.com/tavysmikael/the-bible/actions/runs/46803659219), commit d27b58d, incluindo bundle Android, Expo Doctor e dependências.
+- O usuário confirmou em 07/12/2026: “esta funcionando, podemos continuar para a proxima fase”. Essa confirmação encerra a pendência de validação do app pelo usuário; não equivale a uma auditoria formal TalkBack/VoiceOver.
+- Integração da Fase 0 autorizada após o aceite. Preparar a branch e o plano da Fase 1; implementação somente após novo “ok”.
 
 ## Autorizações posteriores ao briefing
 
@@ -135,4 +135,4 @@ O “ok” ao plano deve incluir aprovação dessas remoções; se não incluir,
 
 ## Próximo passo
 
-Concluir as pendências de validação acima, abrir o PR da Fase 0 e parar para o usuário validar no Expo Go. A Fase 1 exige novo plano e novo “ok”.
+Integrar o PR #17 após os checks, criar feat/fase-1-design-system a partir da main atualizada e apresentar o plano de design system e navegação. A Fase 1 exige novo plano e novo “ok” antes de código ou instalações.
