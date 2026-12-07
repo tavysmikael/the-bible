@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
-import { createApiClient, type BibleApiClient } from '../api/client';
-import { resolveApiUrl } from '../config/api-url';
-import { HomeScreen } from '../features/home/home-screen';
+import { createApiClient, type BibleApiClient } from '../../api/client';
+import { resolveApiUrl } from '../../config/api-url';
+import { HomeScreen } from '../../features/home/home-screen';
 
 let client: BibleApiClient | null = null;
 try {
