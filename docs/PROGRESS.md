@@ -32,6 +32,8 @@
 - Comandos de desenvolvimento iniciados e conferidos: API responde health/ready na porta 3000; Metro usa Expo Go em `exp://192.168.1.5:8081`. O endereço é desta sessão e pode mudar em outra rede.
 - Contraste calculado: texto principal sobre papel 14,12:1; texto secundário sobre papel 5,60:1 e sobre cartão 5,13:1. Alvo do botão 48 px, textos escaláveis e status com anúncio de acessibilidade. Auditoria real com leitor de tela fica registrada como pendente.
 
+- Revalidação em 07/12/2026: Expo atualizado para 58.1.1 e Router para 58.0.34, patches exigidos pelo Expo Doctor atual. Typecheck, lint, 18 testes, bundle Android, dependências e Expo Doctor (20/20) passaram. O PostgreSQL local precisou ser iniciado; a falha inicial de /ready desapareceu com o banco disponível.
+
 ## Ajustes justificados durante implementação
 
 - Mantido ESLint 10 suportado e retirado o preset eslint-config-expo não utilizado, cujos plugins restringiam os peers ao ESLint 9.
