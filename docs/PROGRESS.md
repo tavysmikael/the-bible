@@ -4,13 +4,20 @@
 
 - Etapa preliminar concluída: briefing original em [BRIEFING.md](BRIEFING.md) e instrução em [CLAUDE.md](../CLAUDE.md).
 - Commit inicial: `3e1c1d8`, `docs: adiciona briefing do projeto`, enviado a `origin/main`.
-- Branch atual: `feat/fase-1-design-system`, criada a partir da main integrada. A branch da Fase 0 foi preservada.
+- Branch atual: `feat/fase-2-biblia-local`, criada da main após o aceite e integração da Fase 1. Branches anteriores preservadas.
 - Fase 0 aceita pelo usuário em 07/12/2026: confirmou que o app está funcionando e autorizou avançar ao planejamento da Fase 1. [PR #17](https://github.com/tavysmikael/the-bible/pull/17) integrado à main em da05cc9, com CI verde no head e34ecb2 ([execução](https://github.com/tavysmikael/the-bible/actions/runs/47838230426)).
 
-## Fase 1 — implementação entregue para validação
+## Fase 2 — preparação
+
+- [Plano proposto](PLANO-FASE-2.md) com arquivos, comandos, bibliotecas estáveis verificadas, testes e meta de desempenho. Aguardar novo “ok” antes de instalar dependências ou implementar.
+- Proposta: SQLite da Bíblia gerado com node:sqlite, repository tipado, FTS5, leitor e busca offline; Drizzle no userdata.db preservando preferências.
+- Sonda somente em memória no Node 24.20.0 confirmou SQLite 3.53.4 e ENABLE_FTS5=1. Pesquisa não criou assets, schemas ou código da Fase 2.
+
+## Fase 1 — aceita e integrada
 
 - Plano aprovado pelo usuário com “ok” em 07/12/2026; [plano e versões](PLANO-FASE-1.md).
-- [PR #23](https://github.com/tavysmikael/the-bible/pull/23), branch feat/fase-1-design-system. Não mesclar nem iniciar a Fase 2 antes do aceite do usuário.
+- O usuário confirmou em 07/12/2026: “tudo certo, podemos continuar”. Aceite funcional registrado; a confirmação não representa auditoria formal TalkBack/VoiceOver.
+- [PR #23](https://github.com/tavysmikael/the-bible/pull/23) integrado à main em 216fb8b, com head b67bb27 validado pelo [CI 47851479333](https://github.com/tavysmikael/the-bible/actions/runs/47851479333). Branch preservada.
 - Três temas, seguir sistema, EB Garamond/Lora/Crimson Pro locais e controles de tamanho/entrelinha. Todos os componentes acompanham a preferência e a escala do sistema.
 - Zustand com persistência explícita validada por Zod em SQLiteStorage('userdata.db'), envelope versionado, migração v0, fila de escritas e recuperação de falha. Não há migração ou tabela de domínio nova nesta fase.
 - Drawer raiz, Tabs Início/Bíblia/Cici/Estudo, menu e avatar/perfil no cabeçalho, painéis de tema/fonte/perfil, configurações e créditos BLIVRE completos. Histórico, progresso, estudo, leitura e login têm destinos “Em breve” explícitos.
@@ -30,9 +37,9 @@
 - CI passou no commit c57877d em [47850643099](https://github.com/tavysmikael/the-bible/actions/runs/47850643099), incluindo instalação congelada, tipos, lint, formatação, testes, builds e verificações Expo. O resultado vigente de cada push fica no [PR #23](https://github.com/tavysmikael/the-bible/pull/23).
 - Revisão final cobriu também o caso NetInfo com conexão desconhecida e alcance da internet confirmado: o banner e a pausa/retomada das consultas agora usam a mesma interpretação. Tipos, lint e os 28 testes mobile passaram após o ajuste.
 
-### Pendências para o aceite
+### Limites de validação registrados
 
-- O usuário precisa validar no Expo Go físico: temas/fontes e persistência após encerramento real, SQLite real, quatro abas, todos os destinos, modo avião e painéis. Gestos e foco com TalkBack/VoiceOver não foram executados pelo agente em um dispositivo.
+- O usuário aceitou a Fase 1 após testar o app. O agente não executou gestos ou foco com TalkBack/VoiceOver em aparelho; a auditoria formal segue prevista na Fase 9.
 - Aparência da splash em release e auditoria completa de acessibilidade/desempenho seguem as fases previstas. O Go não reproduz toda a splash de release.
 
 ## Realizado na Fase 0
@@ -165,4 +172,4 @@ O “ok” ao plano deve incluir aprovação dessas remoções; se não incluir,
 
 ## Próximo passo
 
-Aguardar validação da Fase 1 pelo usuário no PR #23 e no Expo Go usando o roteiro de DESIGN.md. Corrigir eventuais problemas nesta mesma branch. Depois do aceite, integrar e preparar um novo plano da Fase 2; a implementação da Fase 2 exige novo “ok”. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.
+Aguardar aprovação explícita do [plano da Fase 2](PLANO-FASE-2.md). Após novo “ok”, implementar nesta branch e encerrar com verificações, documentação, aprendizado e PR próprio. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.
