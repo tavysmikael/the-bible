@@ -7,11 +7,21 @@
 - Branch atual: `feat/fase-2-biblia-local`, criada da main após o aceite e integração da Fase 1. Branches anteriores preservadas.
 - Fase 0 aceita pelo usuário em 07/12/2026: confirmou que o app está funcionando e autorizou avançar ao planejamento da Fase 1. [PR #17](https://github.com/tavysmikael/the-bible/pull/17) integrado à main em da05cc9, com CI verde no head e34ecb2 ([execução](https://github.com/tavysmikael/the-bible/actions/runs/47838230426)).
 
-## Fase 2 — preparação
+## Autorização de continuidade — 18/12/2026
 
-- [Plano proposto](PLANO-FASE-2.md) com arquivos, comandos, bibliotecas estáveis verificadas, testes e meta de desempenho. Aguardar novo “ok” antes de instalar dependências ou implementar.
-- Proposta: SQLite da Bíblia gerado com node:sqlite, repository tipado, FTS5, leitor e busca offline; Drizzle no userdata.db preservando preferências.
-- Sonda somente em memória no Node 24.20.0 confirmou SQLite 3.53.4 e ENABLE_FTS5=1. Pesquisa não criou assets, schemas ou código da Fase 2.
+O usuário autorizou executar todas as fases restantes, testes, commits e PRs sem novas pausas de aprovação. Permanecem as restrições de custo, segurança, compatibilidade e preservação do checkout legado. Cada fase mantém incremento funcional, branch, documentação e revisão por CI.
+
+## Fase 2 — implementada e validada localmente
+
+- [Plano](PLANO-FASE-2.md) autorizado; fonte BLIVRE preservada byte a byte. Gerador SQLite com FTS5, hash de fonte, integridade e seed de servidor: 66 livros, 1.189 capítulos e 31.102 versículos.
+- Repository tipado compartilhado; consultas parametrizadas, busca sem acentos e destaque Text. Abreviações Jo/Jó diferenciadas. SQLiteProvider importa asset versionado e protege a conexão com query_only.
+- Leitor com referência, busca paginada com debounce, capítulo/livro, rolagem entre capítulos, margens e modo imersivo; leitor de tela mantém controles. Preferências anteriores recebem margem padrão sem perda.
+- Drizzle estável, SQL/journal/snapshot e gerador TypeScript de migrações. Tabela interna app_meta; migração preserva KV, é repetível e reverte em falha.
+- Expo 58.1.4 / Router 58.1.1 / RN 0.88.2, demais patches conforme matriz SDK 58. Doctor 20/20 e install --check passaram em 18/12/2026.
+- Tipos e lint passaram. Mobile: 31 testes de componentes/unidade e dois de migração SQLite real. Dados: sete testes; contratos: dois; API: sete com PostgreSQL isolado. Total: 49 testes aprovados na rodada completa. CI remoto ainda pendente.
+- [ADR 0003](adr/0003-biblia-local-e-migracoes.md), [aprendizado](learning/fase-2.md) e [desempenho](PERFORMANCE.md). Consultas Node dos 1.189 capítulos: mediana 0,028 ms, p95 0,111 ms, máximo 0,674 ms. Não mede renderização no aparelho.
+- Instalação congelada, tipos, lint, formatação, build da API, peers e Android/Hermes passaram. Bundle com 2.310 módulos, HBC de 5,8 MB e asset SQLite de 9,6 MB. Próximo passo: PR e CI remoto.
+- Sem acesso a aparelho físico: modo avião, gestos e meta de abertura Android seguem no roteiro manual documentado. Não alegar aceite físico.
 
 ## Fase 1 — aceita e integrada
 
@@ -85,7 +95,7 @@
 
 ## Autorizações posteriores ao briefing
 
-O briefing foi preservado literalmente. Na conversa, o usuário aceitou `the-bible` como nome e autorizou usar o repositório existente como base do recomeço, preservando arquivos até aprovar exclusões. Também autorizou instalações e atualizações necessárias. A aprovação do plano de cada fase continua obrigatória.
+O briefing foi preservado literalmente. Na conversa, o usuário aceitou `the-bible` como nome e autorizou usar o repositório existente como base do recomeço, preservando arquivos até aprovar exclusões. Também autorizou instalações e atualizações necessárias. Em 18/12/2026 o usuário autorizou executar todas as fases restantes, testes, commits e PRs sem novas aprovações. Essa autorização substitui as pausas por fase; manter incrementos separados, verificação e registro. Custos pagos, segredos e preservação do checkout antigo continuam conforme restrições invioláveis.
 
 ## Preservação do trabalho existente
 
@@ -172,4 +182,4 @@ O “ok” ao plano deve incluir aprovação dessas remoções; se não incluir,
 
 ## Próximo passo
 
-Aguardar aprovação explícita do [plano da Fase 2](PLANO-FASE-2.md). Após novo “ok”, implementar nesta branch e encerrar com verificações, documentação, aprendizado e PR próprio. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.
+Executar o [plano da Fase 2](PLANO-FASE-2.md), autorizado em 18/12/2026, e seguir nas fases restantes sem novas pausas de aprovação. Registrar verificações, documentação, aprendizado e PR próprio em cada incremento. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.

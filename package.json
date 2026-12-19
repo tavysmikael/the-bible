@@ -18,9 +18,10 @@
     "format": "prettier . --write",
     "format:check": "prettier . --check",
     "env:setup": "node tools/setup-env.ts",
-    "postinstall": "node tools/setup-env.ts && pnpm --filter @biblia/contracts build && pnpm --filter @biblia/api db:generate",
+    "postinstall": "node tools/setup-env.ts && pnpm --filter @biblia/contracts build && pnpm --filter @biblia/api db:generate && pnpm bible:build && pnpm --filter @biblia/mobile db:bundle",
     "prepare": "husky",
-    "check:data": "pnpm --filter @biblia/bible-data test"
+    "check:data": "pnpm --filter @biblia/bible-data test",
+    "bible:build": "pnpm --filter @biblia/bible-data build"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",

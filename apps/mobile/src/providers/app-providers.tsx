@@ -1,3 +1,4 @@
+import { UserdataGate } from '../db/userdata/gate';
 import '../i18n';
 import { useEffect, useState, type PropsWithChildren } from 'react';
 import { View, Text as NativeText, Pressable, StyleSheet } from 'react-native';
@@ -74,7 +75,9 @@ export function AppProviders({ children }: PropsWithChildren) {
           <PreferencesProvider store={store}>
             <ThemeProvider preferences={preferences} fontsAvailable={status === 'ready'}>
               <QueryClientProvider client={client}>
-                <ConnectivityProvider>{children}</ConnectivityProvider>
+                <UserdataGate>
+                  <ConnectivityProvider>{children}</ConnectivityProvider>
+                </UserdataGate>
               </QueryClientProvider>
             </ThemeProvider>
           </PreferencesProvider>

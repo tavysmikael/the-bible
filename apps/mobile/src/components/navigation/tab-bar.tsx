@@ -1,3 +1,4 @@
+import { useReaderChrome } from '../../features/bible/chrome';
 import { View, Pressable } from 'react-native';
 import type { ComponentProps } from 'react';
 import { Tabs } from 'expo-router';
@@ -14,6 +15,8 @@ const icons = { index: Home, bible: BookOpen, cici: MessageCircle, study: Notebo
 export function AppTabBar({ state, emitter, navigateToTab, insets }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const { immersive } = useReaderChrome();
+  if (immersive) return null;
   return (
     <View
       style={{

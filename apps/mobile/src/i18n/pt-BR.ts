@@ -1,4 +1,28 @@
 export const translation = {
+  bibleLibrary: 'Sua Bíblia, sempre por perto',
+  bibleSearch: 'Buscar na Bíblia',
+  bibleSearchHint: 'João 3:16 ou uma palavra',
+  openReference: 'Abrir referência',
+  chooseBook: 'Escolher livro',
+  chooseChapter: 'Escolher capítulo',
+  chapterNumber: 'Capítulo {{number}}',
+  chapterCount_one: '{{count}} capítulo',
+  chapterCount_other: '{{count}} capítulos',
+  verseReference: '{{book}} {{chapter}}:{{verse}}',
+  verseFullLabel: '{{book}}, capítulo {{chapter}}, versículo {{verse}}. {{text}}',
+  noBibleResults: 'Nenhum versículo encontrado. Tente outras palavras ou abra uma referência.',
+  moreResults: 'Ver mais resultados',
+  bibleLoadError: 'Não foi possível abrir a Bíblia local. Tente novamente.',
+  bibleActionError:
+    'Não foi possível abrir esta passagem ou busca. Confira a referência e tente novamente.',
+  userdataError:
+    'Não foi possível preparar seus dados locais. Eles foram preservados; tente novamente.',
+  showControls: 'Mostrar controles de leitura',
+  readingMargin: 'Margem de leitura',
+  marginValue: '{{value}} pontos de cada lado',
+  decreaseMargin: 'Diminuir margem de leitura',
+  increaseMargin: 'Aumentar margem de leitura',
+
   appName: 'Bíblia de Bolso',
   eyebrow: 'UM TEMPO COM A PALAVRA',
   title: 'Um novo começo.',

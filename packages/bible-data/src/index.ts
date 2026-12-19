@@ -23,3 +23,6 @@ export function slugify(name: string): string {
     .toLowerCase()
     .replace(/\s+/g, '-');
 }
+
+export * from './model.ts';
+export * from './repository.ts';

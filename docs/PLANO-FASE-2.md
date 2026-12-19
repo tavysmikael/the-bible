@@ -1,6 +1,6 @@
 # Plano da Fase 2 — Bíblia local e leitor
 
-Estado: aguardando aprovação. Branch feat/fase-2-biblia-local, criada da main após integrar a Fase 1. Somente documentação foi alterada nesta preparação; instalações e implementação dependem de novo “ok”. Consulta de versões e fontes em 07/12/2026.
+Estado: autorizado em 18/12/2026 pelo usuário, incluindo continuidade das fases restantes, testes, commits e PRs sem novas pausas de aprovação. O plano foi apresentado em 07/12/2026; versões reconferidas antes da implementação.
 
 ## Resultado esperado
 
@@ -10,12 +10,12 @@ A aba Bíblia passa a abrir livros e capítulos BLIVRE sem internet, com rolagem
 
 | Item                         | Versão                                                | Decisão                                                                                            |
 | ---------------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Expo / Router / React Native | 58.1.1 / 58.0.34 / 0.88.1                             | Manter a base aceita; APIs conferidas nas fontes da SDK 58                                         |
-| expo-sqlite                  | 58.0.18, já instalado                                 | Único driver SQLite do app, incluído no Expo Go; FTS habilitado por padrão na configuração oficial |
+| Expo / Router / React Native | 58.1.4 / 58.1.1 / 0.88.2                              | Manter a base aceita; APIs conferidas nas fontes da SDK 58                                         |
+| expo-sqlite                  | 58.0.19                                               | Único driver SQLite do app, incluído no Expo Go; FTS habilitado por padrão na configuração oficial |
 | drizzle-orm                  | 0.45.4                                                | Versão estável, adaptador JavaScript expo-sqlite sem módulo nativo próprio                         |
 | drizzle-kit                  | 0.31.11                                               | Ferramenta de desenvolvimento para SQL/snapshots; não entra no bundle mobile                       |
 | Node / node:sqlite           | 24.20.0 / SQLite 3.53.4                               | Gerar e testar o banco no computador com DatabaseSync; sonda local confirmou ENABLE_FTS5=1         |
-| Lista e demais recursos      | FlatList da RN 0.88.1; Zod 4.6.7 e módulos existentes | Reutilizar componentes, fontes, bottom sheet, Reanimated e gestos da Fase 1                        |
+| Lista e demais recursos      | FlatList da RN 0.88.2; Zod 4.6.7 e módulos existentes | Reutilizar componentes, fontes, bottom sheet, Reanimated e gestos da Fase 1                        |
 
 Os metadados publicados confirmaram as versões estáveis de Drizzle. A página principal de integração já contém exemplos RC; a implementação seguirá o código/documentação das tags estáveis. Tudo é gratuito. Uma eventual atualização de compatibilidade do Expo será limitada aos patches necessários e validada novamente.
 

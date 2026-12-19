@@ -97,6 +97,26 @@ export function ReadingPreferences({ section = 'all' }: { section?: 'all' | 'the
           </View>
         </>
       )}
+      <View style={{ gap: 12 }}>
+        <Text variant="label">{t('readingMargin')}</Text>
+        <Text>{t('marginValue', { value: preferences.margin })}</Text>
+        <View style={{ flexDirection: 'row', gap: 12 }}>
+          <Button
+            label={t('decrease')}
+            accessibilityLabel={t('decreaseMargin')}
+            variant="quiet"
+            disabled={preferences.margin <= 12}
+            onPress={() => update({ margin: preferences.margin - 4 })}
+          />
+          <Button
+            label={t('increase')}
+            accessibilityLabel={t('increaseMargin')}
+            variant="quiet"
+            disabled={preferences.margin >= 40}
+            onPress={() => update({ margin: preferences.margin + 4 })}
+          />
+        </View>
+      </View>
       <Card>
         <Text variant="heading">{t('preview')}</Text>
         <Text>{t('previewText')}</Text>

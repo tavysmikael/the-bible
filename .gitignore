@@ -9,3 +9,9 @@ coverage/
 apps/api/src/generated/
 .worktrees/
 .DS_Store
+
+# Derivados reproduzíveis da fonte BLIVRE
+apps/mobile/assets/*.db*
+apps/mobile/assets/bible-manifest.json
+packages/bible-data/generated/
+apps/mobile/src/db/generated/

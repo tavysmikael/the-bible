@@ -1,3 +1,4 @@
+import { ReaderChromeProvider, useReaderChrome } from '../features/bible/chrome';
 import '../i18n';
 import { useEffect } from 'react';
 import { Drawer } from 'expo-router/drawer';
@@ -29,6 +30,7 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
 }
 function Navigation() {
   const { t } = useTranslation();
+  const { immersive } = useReaderChrome();
   const { colors, name } = useTheme();
   const typography = useTypography();
   const regular = { fontFamily: typography.regular ?? 'System', fontWeight: '400' as const };
@@ -51,11 +53,12 @@ function Navigation() {
         fonts: { regular, medium: bold, bold, heavy: bold },
       }}
     >
-      <StatusBar style={name === 'dark' ? 'light' : 'dark'} />
+      <StatusBar hidden={immersive} style={name === 'dark' ? 'light' : 'dark'} />
       <PanelsProvider>
         <Drawer
           drawerContent={(props) => <AppDrawerContent {...props} />}
           screenOptions={{
+            headerShown: !immersive,
             header: (props) => <AppHeader {...props} />,
             drawerStyle: { backgroundColor: colors.bg, width: '88%' },
             sceneStyle: { backgroundColor: colors.bg },
@@ -78,7 +81,9 @@ function Navigation() {
 export default function RootLayout() {
   return (
     <AppProviders>
-      <Navigation />
+      <ReaderChromeProvider>
+        <Navigation />
+      </ReaderChromeProvider>
     </AppProviders>
   );
 }

@@ -1,3 +1,4 @@
+jest.mock('../db/userdata/client', () => ({ initializeUserdata: () => Promise.resolve() }));
 import '../i18n';
 import { loadAsync } from 'expo-font';
 import { render, screen, fireEvent } from '@testing-library/react-native';

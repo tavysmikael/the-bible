@@ -2,7 +2,7 @@
 
 App mobile de Bíblia em português, com foco em leitura offline e continuidade de leitura. Projeto de portfólio com lançamento planejado para 2027.
 
-**Fase 1:** fundação tipada com API/PostgreSQL, três temas, fontes e preferências locais, componentes acessíveis e navegação Drawer + Tabs. Leitor, histórico, estudo e IA serão construídos nas fases seguintes. Veja o [briefing integral](docs/BRIEFING.md), o [progresso](docs/PROGRESS.md) e a [decisão de arquitetura](docs/adr/0001-stack.md).
+**Fase 2:** Bíblia BLIVRE local com busca FTS5, referências e leitor de capítulos, sobre a fundação tipada com API/PostgreSQL, três temas, fontes e navegação Drawer + Tabs. Histórico, estudo e IA seguem nas próximas fases. Veja o [briefing integral](docs/BRIEFING.md), o [progresso](docs/PROGRESS.md) e a [decisão de arquitetura](docs/adr/0001-stack.md).
 
 ## Começar
 
@@ -11,7 +11,7 @@ Requisitos: Node **24.20.0**, pnpm **11.24.0**, Docker Desktop iniciado e Expo G
 ```sh
 git clone https://github.com/tavysmikael/the-bible.git
 cd the-bible
-git switch feat/fase-1-design-system
+git switch feat/fase-2-biblia-local
 pnpm install
 docker compose up -d
 pnpm dev:api
@@ -35,7 +35,7 @@ Se você está usando a pasta de trabalho preparada pelo agente, execute os coma
 
 Abra o menu lateral para escolher Claro, Escuro, Pergaminho ou seguir o sistema. Em Fonte e Configurações, escolha EB Garamond, Lora ou Crimson Pro e ajuste tamanho/entrelinha. As escolhas são gravadas no userdata.db deste aparelho, sem conta ou internet. Cabeçalhos, abas e painéis acompanham as preferências e a escala do sistema.
 
-As abas Bíblia, Cici e Estudo e os destinos de histórico, progresso e login são placeholders explícitos. A leitura offline entra na Fase 2; nenhum histórico fictício é exibido. A atribuição BLIVRE aparece no Início e em Créditos e licença. Consulte o [ADR de design e persistência](docs/adr/0002-design-system-e-preferencias.md).
+A aba Bíblia lista os livros e abre capítulos offline, com busca por referência (João 3:16) e por texto (graca), seletor de capítulos, margem ajustável e modo imersivo. `pnpm install` gera o banco a partir dos JSONs; `pnpm bible:build` o regenera. Cici, Estudo, histórico, progresso e login continuam com destinos explícitos para as próximas fases. A atribuição BLIVRE aparece no Início e em Créditos e licença. Consulte o [ADR de design e persistência](docs/adr/0002-design-system-e-preferencias.md).
 
 ## Estrutura
 
