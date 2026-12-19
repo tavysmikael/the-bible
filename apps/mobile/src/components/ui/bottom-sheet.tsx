@@ -62,6 +62,7 @@ export function BottomSheet({
           handleComponent={null}
         >
           <BottomSheetScrollView
+            keyboardShouldPersistTaps="handled"
             contentContainerStyle={{
               padding: 24,
               paddingBottom: Math.max(insets.bottom, 24),

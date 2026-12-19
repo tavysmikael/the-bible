@@ -16,6 +16,10 @@ export function createHistoryRepository(
   const stamp = () => (clock = Math.max(now(), clock + 1));
   const table = schema.readingHistory;
   return {
+    exportAll: () => ({
+      history: db.select().from(table).all(),
+      ribbons: db.select().from(schema.ribbons).all(),
+    }),
     list: () =>
       db
         .select()

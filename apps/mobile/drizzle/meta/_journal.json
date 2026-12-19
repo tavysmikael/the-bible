@@ -15,6 +15,13 @@
       "when": 1797649224348,
       "tag": "0001_reading_history",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797650676126,
+      "tag": "0002_personal_study",
+      "breakpoints": true
     }
   ]
 }
