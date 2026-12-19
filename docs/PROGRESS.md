@@ -4,21 +4,28 @@
 
 - Etapa preliminar concluída: briefing original em [BRIEFING.md](BRIEFING.md) e instrução em [CLAUDE.md](../CLAUDE.md).
 - Commit inicial: `3e1c1d8`, `docs: adiciona briefing do projeto`, enviado a `origin/main`.
-- Branch atual: `feat/fase-4-estudo`, criada do incremento da Fase 3, já integrado à main. Branches anteriores preservadas. Mesmo worktree histórico para manter dependências e ambiente local.
+- Branch atual: `feat/fase-5-versiculo-do-dia`, criada de origin/main após integrar a Fase 4. Branches anteriores preservadas. Mesmo worktree histórico para manter dependências e ambiente local.
 - Fase 0 aceita pelo usuário em 07/12/2026: confirmou que o app está funcionando e autorizou avançar ao planejamento da Fase 1. [PR #17](https://github.com/tavysmikael/the-bible/pull/17) integrado à main em da05cc9, com CI verde no head e34ecb2 ([execução](https://github.com/tavysmikael/the-bible/actions/runs/47838230426)).
 
 ## Autorização de continuidade — 18/12/2026
 
 O usuário autorizou executar todas as fases restantes, testes, commits e PRs sem novas pausas de aprovação. Permanecem as restrições de custo, segurança, compatibilidade e preservação do checkout legado. Cada fase mantém incremento funcional, branch, documentação e revisão por CI.
 
-## Fase 4 — implementada e validada localmente
+## Fase 5 — pronta para implementação na próxima sessão
+
+- [Plano](PLANO-FASE-5.md) preparado e já autorizado. Documentação oficial SDK 58 conferida em 19/12/2026: expo-notifications 58.1.12 (somente notificações locais no Go), view-shot 6.1.1, datetimepicker 9.2.1 e Sharing 58.0.24 existente.
+- Nenhuma implementação ou instalação da Fase 5 foi feita. Próxima ação: instalar módulos pela matriz Expo, conferir suas APIs instaladas e implementar catálogo de 366 referências com curadoria, card, imagens e lembretes locais; testes e critérios estão no plano.
+- Sessão longa encerrou após duas fases funcionais, 3 e 4, integradas com CI verde. Prosseguir neste mesmo worktree e branch em nova sessão. Não pedir “ok” nem aprovação para testes/instalações gratuitas/commits/PRs: o usuário reiterou autorização geral em 19/12/2026.
+- Ainda faltam Fases 5 a 10; não apresentar o projeto completo como concluído. Release/Fase 11 permanece fora do briefing. Persistem pendências de validação física documentadas; nenhum gesto em aparelho foi executado pelo agente.
+
+## Fase 4 — integrada à main
 
 - [Plano](PLANO-FASE-4.md), autorizado pela continuidade geral. Migração aditiva 0002, tabela verse_study única por referência, UUID v7, updatedAt e deletedAt. Favorito, quatro cores e nota coexistem; remover a última informação produz tombstone sem perder identidade.
 - Painel no toque longo e na ação de acessibilidade: copiar/compartilhar com atribuição, favorito, cor, anotação e fita. Salvar é explícito; cancelar preserva a nota anterior. Campo integrado ao teclado do Bottom Sheet.
 - Aba Estudo com filtros, busca sem acentos, edição e retorno ao versículo. Destaques aparecem no leitor e nos cards; as 12 combinações mantêm contraste >= 4,5:1 com texto principal.
 - Exportação JSON versionada inclui estudo, histórico, fitas, preferências e tombstones; sem credenciais ou upload automático. Escreve em documento local e aguarda a Promise de File.write antes de abrir o seletor do sistema. Falhas impedem compartilhamento incompleto.
 - Clipboard 58.0.4, FileSystem 58.0.18 e Sharing 58.0.24 conforme SDK 58, todos no Go; plugin de recebimento não utilizado. Doctor 20/20 e install --check passaram.
-- Mobile: 46 testes Jest e 12 com SQLite real/migrações. Tipos, lint e bundle Android passaram: 2.387 módulos e HBC de 6 MB. Instalação congelada, suíte completa (74 testes), build API, formatação e peers passaram. CI remoto pendente.
+- Mobile: 46 testes Jest e 12 com SQLite real/migrações. Tipos, lint e bundle Android passaram: 2.387 módulos e HBC de 6 MB. Instalação congelada, suíte completa (74 testes), build API, formatação e peers passaram. [CI 50438390037](https://github.com/tavysmikael/the-bible/actions/runs/50438390037) aprovado no head d40f639d80ac7b6e99aac8392c10d43c11051646. [PR #29](https://github.com/tavysmikael/the-bible/pull/29) integrado em 82200a0304d48efe2ce077f4073924c21223496e, branch preservada.
 - [ADR 0005](adr/0005-estudo-pessoal-e-exportacao.md), [aprendizado](learning/fase-4.md) e [design](DESIGN.md). Testes de módulo nativo usam mocks; copiar, teclado e seletor de arquivos ainda precisam de validação física. Não alegar teste em aparelho.
 
 ## Fase 3 — integrada à main
@@ -203,4 +210,4 @@ O “ok” ao plano deve incluir aprovação dessas remoções; se não incluir,
 
 ## Próximo passo
 
-Concluir validação/PR da Fase 4 e seguir pela Fase 5 (versículo do dia, lembretes e imagem), depois Fases 6 a 10, sem novas pausas de aprovação. A Fase 11 continua fora deste briefing. Registrar verificações, documentação, aprendizado e PR próprio em cada incremento. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.
+Executar o plano da Fase 5 (versículo do dia, lembretes e imagem), depois Fases 6 a 10, sem novas pausas de aprovação. A Fase 11 continua fora deste briefing. Registrar verificações, documentação, aprendizado e PR próprio em cada incremento. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.
