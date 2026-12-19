@@ -59,3 +59,7 @@ Executar no Expo Go SDK 58 atualizado; o bundle e os testes automatizados não s
 6. Conferir créditos/autores e testar links externos com/sem internet.
 
 **Estado em 07/12/2026:** testes de componente/integração e cálculo de contraste executados; validação visual, SQLite real do Expo Go, gestos e leitores de tela no aparelho aguardam o usuário. O Expo Go não reproduz completamente a splash de release; a auditoria desse aspecto fica para a fase de release.
+
+## Destaques da Fase 4
+
+Paletas por tema para âmbar, rosa, verde e azul em `apps/mobile/src/features/study/highlights.ts`. O teste SQLite/Node verifica texto principal sobre cada uma das 12 combinações com contraste >= 4,5:1. Números dos versículos e indicação de favorito usam texto principal quando aparecem nesses fundos; cores secundárias não foram assumidas como seguras. Seleção das cores também expõe nome e accessibilityState.selected.

@@ -35,6 +35,7 @@ function repository() {
     },
   ];
   return {
+    exportAll: () => ({ history: entries, ribbons: [] }),
     list: () => entries.filter((e) => e.deletedAt === null),
     ribbons: () => [],
     record: () => undefined,

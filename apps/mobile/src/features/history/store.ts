@@ -36,6 +36,10 @@ export function createHistoryStore(repository: HistoryRepository) {
       };
     },
     getSnapshot: () => snapshot,
+    exportData: () => {
+      if (snapshot.error || jobs.length) throw Error('UNSAVED_HISTORY');
+      return repository.exportAll();
+    },
     retry: drain,
     setPaused(value: boolean) {
       paused = value;

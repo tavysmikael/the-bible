@@ -38,3 +38,22 @@ export const ribbons = sqliteTable(
   },
   (table) => [uniqueIndex('ribbons_book').on(table.bookId)],
 );
+
+export const verseStudy = sqliteTable(
+  'verse_study',
+  {
+    id: text('id').primaryKey(),
+    bookId: integer('book_id').notNull(),
+    bookName: text('book_name').notNull(),
+    bookSlug: text('book_slug').notNull(),
+    chapter: integer('chapter').notNull(),
+    verse: integer('verse').notNull(),
+    verseText: text('verse_text').notNull(),
+    favorite: integer('favorite', { mode: 'boolean' }).notNull().default(false),
+    highlight: text('highlight', { enum: ['amber', 'rose', 'sage', 'blue'] }),
+    note: text('note').notNull().default(''),
+    updatedAt: integer('updated_at').notNull(),
+    deletedAt: integer('deleted_at'),
+  },
+  (table) => [uniqueIndex('verse_study_reference').on(table.bookId, table.chapter, table.verse)],
+);

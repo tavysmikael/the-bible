@@ -4,21 +4,31 @@
 
 - Etapa preliminar concluída: briefing original em [BRIEFING.md](BRIEFING.md) e instrução em [CLAUDE.md](../CLAUDE.md).
 - Commit inicial: `3e1c1d8`, `docs: adiciona briefing do projeto`, enviado a `origin/main`.
-- Branch atual: `feat/fase-3-historico`, criada de origin/main após integrar a Fase 2. Branches anteriores preservadas. Mesmo worktree histórico para manter dependências e ambiente local.
+- Branch atual: `feat/fase-4-estudo`, criada do incremento da Fase 3, já integrado à main. Branches anteriores preservadas. Mesmo worktree histórico para manter dependências e ambiente local.
 - Fase 0 aceita pelo usuário em 07/12/2026: confirmou que o app está funcionando e autorizou avançar ao planejamento da Fase 1. [PR #17](https://github.com/tavysmikael/the-bible/pull/17) integrado à main em da05cc9, com CI verde no head e34ecb2 ([execução](https://github.com/tavysmikael/the-bible/actions/runs/47838230426)).
 
 ## Autorização de continuidade — 18/12/2026
 
 O usuário autorizou executar todas as fases restantes, testes, commits e PRs sem novas pausas de aprovação. Permanecem as restrições de custo, segurança, compatibilidade e preservação do checkout legado. Cada fase mantém incremento funcional, branch, documentação e revisão por CI.
 
-## Fase 3 — implementada e validada localmente
+## Fase 4 — implementada e validada localmente
+
+- [Plano](PLANO-FASE-4.md), autorizado pela continuidade geral. Migração aditiva 0002, tabela verse_study única por referência, UUID v7, updatedAt e deletedAt. Favorito, quatro cores e nota coexistem; remover a última informação produz tombstone sem perder identidade.
+- Painel no toque longo e na ação de acessibilidade: copiar/compartilhar com atribuição, favorito, cor, anotação e fita. Salvar é explícito; cancelar preserva a nota anterior. Campo integrado ao teclado do Bottom Sheet.
+- Aba Estudo com filtros, busca sem acentos, edição e retorno ao versículo. Destaques aparecem no leitor e nos cards; as 12 combinações mantêm contraste >= 4,5:1 com texto principal.
+- Exportação JSON versionada inclui estudo, histórico, fitas, preferências e tombstones; sem credenciais ou upload automático. Escreve em documento local e aguarda a Promise de File.write antes de abrir o seletor do sistema. Falhas impedem compartilhamento incompleto.
+- Clipboard 58.0.4, FileSystem 58.0.18 e Sharing 58.0.24 conforme SDK 58, todos no Go; plugin de recebimento não utilizado. Doctor 20/20 e install --check passaram.
+- Mobile: 46 testes Jest e 12 com SQLite real/migrações. Tipos, lint e bundle Android passaram: 2.387 módulos e HBC de 6 MB. Instalação congelada, suíte completa (74 testes), build API, formatação e peers passaram. CI remoto pendente.
+- [ADR 0005](adr/0005-estudo-pessoal-e-exportacao.md), [aprendizado](learning/fase-4.md) e [design](DESIGN.md). Testes de módulo nativo usam mocks; copiar, teclado e seletor de arquivos ainda precisam de validação física. Não alegar teste em aparelho.
+
+## Fase 3 — integrada à main
 
 - Autorização reiterada pelo usuário para executar todas as fases restantes, testes e commits sem pedir aprovação. Não é necessário novo “ok”. [Plano](PLANO-FASE-3.md).
 - Migração aditiva 0001: reading_history único por livro/capítulo e ribbons única por livro, UUID v7 no cliente e timestamps/soft delete. KV e metadados preservados.
 - Repository Drizzle com transações; store com fila, recuperação de erro e snapshots. Pausa descarta rastreamento pendente; ações manuais permanecem disponíveis.
 - Rastreador com debounce 800 ms, duração monotônica e conclusão contínua configurável (padrão 2 s). Suspende ao desfocar, em segundo plano, no Drawer, busca e painéis. Proteção contra sobrescrever a posição durante restauração inicial.
 - Sidebar e Início reais: continuar, recentes por data local, pin, apagar com deslize ou botão e desfazer por 8 s; busca, tela completa de histórico e limpeza com confirmação. Progresso por livro e fita por toque longo com alternativa acessível.
-- Dependências gratuitas: uuid 14.0.3 e expo-crypto 58.0.9 (Go). Tipos e lint passaram; Expo Doctor 20/20 e install --check passaram. Rodada completa: 64 testes aprovados (41 Jest mobile, 7 SQLite/migrações, 7 API, 7 dados e 2 contratos). Build API e Android/Hermes passaram: 2.351 módulos, HBC de 5,9 MB. CI remoto pendente.
+- Dependências gratuitas: uuid 14.0.3 e expo-crypto 58.0.9 (Go). Tipos e lint passaram; Expo Doctor 20/20 e install --check passaram. Rodada completa: 64 testes aprovados (41 Jest mobile, 7 SQLite/migrações, 7 API, 7 dados e 2 contratos). Build API e Android/Hermes passaram: 2.351 módulos, HBC de 5,9 MB. [CI 50437216926](https://github.com/tavysmikael/the-bible/actions/runs/50437216926) aprovado no head 169a9f4cb8b0b3eaefa3032ba0a1ef2da517d223. [PR #28](https://github.com/tavysmikael/the-bible/pull/28) integrado em 6a4721231da5122251a8b2acbf78a858bbf72bec, branch preservada.
 - Testes novos: SQL real de upsert/estatísticas, exclusão/desfazer, fitas, fila/pausa, datas; relógio controlado de debounce/conclusão; foco/segundo plano; componentes pin/apagar/desfazer/busca/progresso e retomada com fontes 16/30.
 - [ADR 0004](adr/0004-historico-e-retomada.md), [aprendizado](learning/fase-3.md) e [roteiro físico](PERFORMANCE.md). O agente não executou fechamento/reabertura e gestos em aparelho; testes de fonte validam índice lógico, não pixels reais.
 
@@ -193,4 +203,4 @@ O “ok” ao plano deve incluir aprovação dessas remoções; se não incluir,
 
 ## Próximo passo
 
-Concluir a validação/PR da Fase 3 e seguir pela Fase 4 (estudo pessoal) até a Fase 10, sem novas pausas de aprovação. A Fase 11 continua fora deste briefing. Registrar verificações, documentação, aprendizado e PR próprio em cada incremento. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.
+Concluir validação/PR da Fase 4 e seguir pela Fase 5 (versículo do dia, lembretes e imagem), depois Fases 6 a 10, sem novas pausas de aprovação. A Fase 11 continua fora deste briefing. Registrar verificações, documentação, aprendizado e PR próprio em cada incremento. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.

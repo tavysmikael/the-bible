@@ -1,3 +1,6 @@
+import { useStudy } from '../study/context';
+import { VerseActions } from '../study/verse-actions';
+import { highlightColors } from '../study/highlights';
 import { useHistory } from '../history/context';
 import { useReadingTracker } from '../history/use-reading-tracker';
 import { HistoryNotice } from '../history/history-ui';
@@ -32,13 +35,23 @@ type Row =
   { kind: 'chapter'; chapter: number; key: string } | { kind: 'verse'; verse: Verse; key: string };
 export function BibleScreen() {
   const history = useHistory();
+  const study = useStudy();
+  const highlights = useMemo(
+    () =>
+      new Map(
+        study.entries.flatMap((e) =>
+          e.highlight ? [[`${e.bookId}/${e.chapter}/${e.verse}`, e.highlight] as const] : [],
+        ),
+      ),
+    [study.entries],
+  );
   const tracker = useReadingTracker();
   const trackerRef = useRef(tracker);
   trackerRef.current = tracker;
   const bookRef = useRef<Book | null>(null);
   const chaptersRef = useRef<Chapter[]>([]);
   const restoring = useRef<{ chapter: number; verse: number } | null>(null);
-  const [ribbonVerse, setRibbonVerse] = useState<Verse | null>(null);
+  const [selectedVerse, setSelectedVerse] = useState<Verse | null>(null);
   const viewability = useRef({ itemVisiblePercentThreshold: 50, minimumViewTime: 200 }).current;
   const onVisible = useRef(
     ({ viewableItems }: { viewableItems: (Omit<ListViewToken, 'item'> & { item: Row })[] }) => {
@@ -74,7 +87,7 @@ export function BibleScreen() {
   const typography = useTypography();
   const repository = useBible();
   const { t } = useTranslation();
-  const { colors, preferences } = useTheme();
+  const { colors, preferences, name } = useTheme();
   const router = useRouter();
   const params = useLocalSearchParams<{ book?: string; chapter?: string; verse?: string }>();
   const { immersive, setImmersive } = useReaderChrome();
@@ -93,8 +106,8 @@ export function BibleScreen() {
   const [target, setTarget] = useState<{ chapter: number; verse: number } | null>(null);
   const [highlight, setHighlight] = useState<number | null>(null);
   useEffect(() => {
-    trackerRef.current.block(Boolean(query.trim()) || selector !== null || ribbonVerse !== null);
-  }, [query, selector, ribbonVerse]);
+    trackerRef.current.block(Boolean(query.trim()) || selector !== null || selectedVerse !== null);
+  }, [query, selector, selectedVerse]);
   const routed = useRef('');
   const list = useRef<FlatList<Row>>(null);
   const request = useRef(0);
@@ -464,7 +477,7 @@ export function BibleScreen() {
           ref={list}
           data={rows}
           keyExtractor={(item) => item.key}
-          extraData={[highlight, preferences, colors]}
+          extraData={[highlight, preferences, colors, study.entries]}
           initialNumToRender={24}
           windowSize={7}
           maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
@@ -502,12 +515,12 @@ export function BibleScreen() {
               </Text>
             ) : (
               <Pressable
-                onLongPress={() => setRibbonVerse(item.verse)}
-                accessibilityHint={t('ribbonHint')}
+                onLongPress={() => setSelectedVerse(item.verse)}
+                accessibilityHint={t('verseActionsHint')}
                 onAccessibilityAction={(event) => {
-                  if (event.nativeEvent.actionName === 'longpress') setRibbonVerse(item.verse);
+                  if (event.nativeEvent.actionName === 'longpress') setSelectedVerse(item.verse);
                 }}
-                accessibilityActions={[{ name: 'longpress', label: t('markReadingPoint') }]}
+                accessibilityActions={[{ name: 'longpress', label: t('verseActions') }]}
                 onPress={() => setImmersive(false)}
                 accessibilityLabel={t('verseFullLabel', {
                   book: book.name,
@@ -517,12 +530,20 @@ export function BibleScreen() {
                 })}
                 style={{
                   paddingVertical: 6,
-                  backgroundColor: item.verse.id === highlight ? colors.selection : 'transparent',
+                  backgroundColor:
+                    item.verse.id === highlight
+                      ? colors.selection
+                      : (() => {
+                          const color = highlights.get(
+                            `${item.verse.bookId}/${item.verse.chapter}/${item.verse.number}`,
+                          );
+                          return color ? highlightColors[name][color] : 'transparent';
+                        })(),
                   minHeight: 44,
                 }}
               >
                 <Text>
-                  <Text variant="caption" tone="secondary">
+                  <Text variant="caption">
                     {item.verse.number}
                     {'  '}
                   </Text>
@@ -538,26 +559,21 @@ export function BibleScreen() {
           <Button label={t('showControls')} onPress={() => setImmersive(false)} />
         </View>
       )}
-      <BottomSheet
-        visible={ribbonVerse !== null}
-        title={t('markReadingPoint')}
-        onClose={() => setRibbonVerse(null)}
-      >
-        <Button
-          label={t('markReadingPoint')}
-          onPress={() => {
-            if (book && ribbonVerse)
-              history.store?.ribbon({
+      <VerseActions
+        point={
+          book && selectedVerse
+            ? {
                 bookId: book.id,
                 bookName: book.name,
                 bookSlug: book.slug,
-                chapter: ribbonVerse.chapter,
-                verse: ribbonVerse.number,
-              });
-            setRibbonVerse(null);
-          }}
-        />
-      </BottomSheet>
+                chapter: selectedVerse.chapter,
+                verse: selectedVerse.number,
+                verseText: selectedVerse.text,
+              }
+            : null
+        }
+        onClose={() => setSelectedVerse(null)}
+      />
       <BottomSheet
         visible={selector !== null}
         title={t(

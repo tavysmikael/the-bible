@@ -1,3 +1,5 @@
+import { StudyProvider } from '../../features/study/context';
+import { createStudyRepository, type StudyRepository } from '../../features/study/repository';
 import { getRandomBytes } from 'expo-crypto';
 import { v7 } from 'uuid';
 import { createHistoryRepository, type HistoryRepository } from '../../features/history/repository';
@@ -13,15 +15,19 @@ export function UserdataGate({ children }: PropsWithChildren) {
   const { t } = useTranslation();
   const [status, setStatus] = useState<'loading' | 'error' | 'ready'>('loading');
   const [attempt, setAttempt] = useState(0);
-  const [repository, setRepository] = useState<HistoryRepository | null>(null);
+  const [repository, setRepository] = useState<{
+    history: HistoryRepository;
+    study: StudyRepository;
+  } | null>(null);
   useEffect(() => {
     let active = true;
     void initializeUserdata().then(
       (database) => {
         if (active) {
-          setRepository(
-            createHistoryRepository(database, () => v7({ rng: () => getRandomBytes(16) })),
-          );
+          setRepository({
+            history: createHistoryRepository(database, () => v7({ rng: () => getRandomBytes(16) })),
+            study: createStudyRepository(database, () => v7({ rng: () => getRandomBytes(16) })),
+          });
           setStatus('ready');
         }
       },
@@ -34,7 +40,11 @@ export function UserdataGate({ children }: PropsWithChildren) {
     };
   }, [attempt]);
   if (status === 'ready' && repository)
-    return <HistoryProvider repository={repository}>{children}</HistoryProvider>;
+    return (
+      <HistoryProvider repository={repository.history}>
+        <StudyProvider repository={repository.study}>{children}</StudyProvider>
+      </HistoryProvider>
+    );
   return (
     <Screen>
       {status === 'error' ? (

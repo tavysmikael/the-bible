@@ -1,4 +1,40 @@
 export const translation = {
+  studySaveError:
+    'Não foi possível salvar seu estudo. Suas alterações aguardam nova tentativa neste app.',
+  verseActions: 'Ações do versículo',
+  verseActionsHint: 'Toque e segure para copiar, destacar, favoritar ou anotar.',
+  copyVerse: 'Copiar texto',
+  shareVerse: 'Compartilhar texto',
+  copied: 'Versículo copiado.',
+  studyActionError: 'Não foi possível concluir esta ação. Tente novamente.',
+  favoriteVerse: 'Favoritar',
+  unfavoriteVerse: 'Remover favorito',
+  highlightVerse: 'Destacar',
+  removeHighlight: 'Remover destaque',
+  highlight_amber: 'Âmbar',
+  highlight_rose: 'Rosa',
+  highlight_sage: 'Verde',
+  highlight_blue: 'Azul',
+  verseNote: 'Minha anotação',
+  noteCharacters: '{{count}} de 10000 caracteres',
+  saveNote: 'Salvar anotação',
+  studyLocalDescription: 'Seu estudo, guardado no aparelho.',
+  searchStudy: 'Buscar no estudo',
+  studyFilter_all: 'Tudo',
+  studyFilter_favorites: 'Favoritos',
+  studyFilter_highlights: 'Destaques',
+  studyFilter_notes: 'Anotações',
+  studyEmpty: 'Guarde o que toca você',
+  studyEmptyDescription:
+    'Toque e segure um versículo para favoritar, destacar ou anotar. Ajuste os filtros para encontrar seus registros.',
+  editStudy: 'Editar estudo',
+  exportMyData: 'Exportar meus dados',
+  exportPrivacy:
+    'O arquivo inclui anotações, histórico, preferências e registros de exclusão. Escolha onde guardá-lo pelo menu do sistema.',
+  exportError:
+    'Não foi possível exportar seus dados. Verifique se todas as alterações foram salvas e tente novamente.',
+  exportCreated: 'Arquivo criado: {{name}}',
+
   historySaveError:
     'Não foi possível salvar seu histórico. As alterações estão aguardando nova tentativa neste app.',
   justNow: 'Agora mesmo',
