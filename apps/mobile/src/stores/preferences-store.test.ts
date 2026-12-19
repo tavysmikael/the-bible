@@ -21,11 +21,14 @@ it('hidrata antes de aceitar ajustes e restaura preferências após recriar a st
   first.getState().update({ theme: 'dark' });
   expect(first.getState().preferences.theme).toBe('system');
   await first.getState().hydrate();
-  first.getState().update({ theme: 'parchment', font: 'crimson', fontSize: 26, lineHeight: 1.8 });
+  first
+    .getState()
+    .update({ margin: 24, theme: 'parchment', font: 'crimson', fontSize: 26, lineHeight: 1.8 });
   await first.getState().retrySave();
   const next = createPreferencesStore(storage);
   await next.getState().hydrate();
   expect(next.getState().preferences).toEqual({
+    margin: 24,
     theme: 'parchment',
     font: 'crimson',
     fontSize: 26,

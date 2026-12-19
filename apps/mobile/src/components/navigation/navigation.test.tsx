@@ -14,6 +14,14 @@ import Progress from '../../app/progress';
 import Support from '../../app/support';
 import { ComingSoon } from '../../features/coming-soon';
 
+jest.mock('../../db/bible-provider', () => {
+  const repository = { getBooks: () => Promise.resolve([]) };
+  return {
+    BibleProvider: ({ children }: PropsWithChildren) => children,
+    useBible: () => repository,
+  };
+});
+
 // O teste mantém os navegadores reais; somente o bootstrap de módulos nativos é isolado.
 jest.mock('../../providers/app-providers', () => ({
   AppProviders: ({ children }: PropsWithChildren) => {

@@ -13,3 +13,4 @@ packages/bible-data/LICENSES.md
 docs/BRIEFING.md
 docs/LICENSES.md
 pnpm-lock.yaml
+apps/mobile/src/db/generated
