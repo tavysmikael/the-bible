@@ -11,11 +11,16 @@
 
 O usuário autorizou executar todas as fases restantes, testes, commits e PRs sem novas pausas de aprovação. Permanecem as restrições de custo, segurança, compatibilidade e preservação do checkout legado. Cada fase mantém incremento funcional, branch, documentação e revisão por CI.
 
-## Fase 3 — preparada para continuidade
+## Fase 3 — implementada e validada localmente
 
-- [Plano](PLANO-FASE-3.md) pronto, autorizado pela instrução de 18/12/2026. Nenhuma nova aprovação é necessária. Bibliotecas e APIs conferidas: uuid 14.0.3, expo-crypto 58.0.9, viewability e AppState da RN 0.88. Ainda não instaladas as duas dependências novas nem alterado código da Fase 3.
-- Próxima ação: instalar dependências da Fase 3, criar migração aditiva, repository e rastreador de leitura testáveis, então integrar histórico, sidebar, progresso e fitas. Executar os testes previstos e abrir um único PR ao concluir a fase.
-- Sessão longa encerrada na fronteira entre fases, conforme protocolo do briefing. Continuar em nova sessão neste worktree e nesta branch. Autorização de testes, instalações gratuitas, commits e PRs permanece válida; não pedir “ok” novamente.
+- Autorização reiterada pelo usuário para executar todas as fases restantes, testes e commits sem pedir aprovação. Não é necessário novo “ok”. [Plano](PLANO-FASE-3.md).
+- Migração aditiva 0001: reading_history único por livro/capítulo e ribbons única por livro, UUID v7 no cliente e timestamps/soft delete. KV e metadados preservados.
+- Repository Drizzle com transações; store com fila, recuperação de erro e snapshots. Pausa descarta rastreamento pendente; ações manuais permanecem disponíveis.
+- Rastreador com debounce 800 ms, duração monotônica e conclusão contínua configurável (padrão 2 s). Suspende ao desfocar, em segundo plano, no Drawer, busca e painéis. Proteção contra sobrescrever a posição durante restauração inicial.
+- Sidebar e Início reais: continuar, recentes por data local, pin, apagar com deslize ou botão e desfazer por 8 s; busca, tela completa de histórico e limpeza com confirmação. Progresso por livro e fita por toque longo com alternativa acessível.
+- Dependências gratuitas: uuid 14.0.3 e expo-crypto 58.0.9 (Go). Tipos e lint passaram; Expo Doctor 20/20 e install --check passaram. Rodada completa: 64 testes aprovados (41 Jest mobile, 7 SQLite/migrações, 7 API, 7 dados e 2 contratos). Build API e Android/Hermes passaram: 2.351 módulos, HBC de 5,9 MB. CI remoto pendente.
+- Testes novos: SQL real de upsert/estatísticas, exclusão/desfazer, fitas, fila/pausa, datas; relógio controlado de debounce/conclusão; foco/segundo plano; componentes pin/apagar/desfazer/busca/progresso e retomada com fontes 16/30.
+- [ADR 0004](adr/0004-historico-e-retomada.md), [aprendizado](learning/fase-3.md) e [roteiro físico](PERFORMANCE.md). O agente não executou fechamento/reabertura e gestos em aparelho; testes de fonte validam índice lógico, não pixels reais.
 
 ## Fase 2 — integrada à main
 
@@ -188,4 +193,4 @@ O “ok” ao plano deve incluir aprovação dessas remoções; se não incluir,
 
 ## Próximo passo
 
-Executar o [plano da Fase 3](PLANO-FASE-3.md), já autorizado, e seguir pelas Fases 4 a 10 sem novas pausas de aprovação. A Fase 11 continua fora deste briefing. Registrar verificações, documentação, aprendizado e PR próprio em cada incremento. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.
+Concluir a validação/PR da Fase 3 e seguir pela Fase 4 (estudo pessoal) até a Fase 10, sem novas pausas de aprovação. A Fase 11 continua fora deste briefing. Registrar verificações, documentação, aprendizado e PR próprio em cada incremento. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.

@@ -1,3 +1,7 @@
+import { getRandomBytes } from 'expo-crypto';
+import { v7 } from 'uuid';
+import { createHistoryRepository, type HistoryRepository } from '../../features/history/repository';
+import { HistoryProvider } from '../../features/history/context';
 import { useEffect, useState, type PropsWithChildren } from 'react';
 import { useTranslation } from 'react-i18next';
 import { initializeUserdata } from './client';
@@ -9,11 +13,17 @@ export function UserdataGate({ children }: PropsWithChildren) {
   const { t } = useTranslation();
   const [status, setStatus] = useState<'loading' | 'error' | 'ready'>('loading');
   const [attempt, setAttempt] = useState(0);
+  const [repository, setRepository] = useState<HistoryRepository | null>(null);
   useEffect(() => {
     let active = true;
     void initializeUserdata().then(
-      () => {
-        if (active) setStatus('ready');
+      (database) => {
+        if (active) {
+          setRepository(
+            createHistoryRepository(database, () => v7({ rng: () => getRandomBytes(16) })),
+          );
+          setStatus('ready');
+        }
       },
       () => {
         if (active) setStatus('error');
@@ -23,7 +33,8 @@ export function UserdataGate({ children }: PropsWithChildren) {
       active = false;
     };
   }, [attempt]);
-  if (status === 'ready') return children;
+  if (status === 'ready' && repository)
+    return <HistoryProvider repository={repository}>{children}</HistoryProvider>;
   return (
     <Screen>
       {status === 'error' ? (

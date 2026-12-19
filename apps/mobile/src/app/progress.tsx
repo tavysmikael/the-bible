@@ -1,4 +1,9 @@
-import { ComingSoon } from '../features/coming-soon';
-export default function Route() {
-  return <ComingSoon titleKey="progress" descriptionKey="progressDescription" />;
+import { BibleProvider } from '../db/bible-provider';
+import { ProgressScreen } from '../features/history/progress-screen';
+export default function ProgressRoute() {
+  return (
+    <BibleProvider>
+      <ProgressScreen />
+    </BibleProvider>
+  );
 }

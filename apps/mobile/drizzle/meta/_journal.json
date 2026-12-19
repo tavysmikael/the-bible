@@ -8,6 +8,13 @@
       "when": 1797648137232,
       "tag": "0000_userdata_metadata",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797649224348,
+      "tag": "0001_reading_history",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,7 @@
+import { useHistory } from '../history/context';
+import { useReadingTracker } from '../history/use-reading-tracker';
+import { HistoryNotice } from '../history/history-ui';
+import type { ListViewToken } from 'react-native';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AccessibilityInfo,
@@ -27,6 +31,46 @@ type Chapter = { number: number; verses: Verse[] };
 type Row =
   { kind: 'chapter'; chapter: number; key: string } | { kind: 'verse'; verse: Verse; key: string };
 export function BibleScreen() {
+  const history = useHistory();
+  const tracker = useReadingTracker();
+  const trackerRef = useRef(tracker);
+  trackerRef.current = tracker;
+  const bookRef = useRef<Book | null>(null);
+  const chaptersRef = useRef<Chapter[]>([]);
+  const restoring = useRef<{ chapter: number; verse: number } | null>(null);
+  const [ribbonVerse, setRibbonVerse] = useState<Verse | null>(null);
+  const viewability = useRef({ itemVisiblePercentThreshold: 50, minimumViewTime: 200 }).current;
+  const onVisible = useRef(
+    ({ viewableItems }: { viewableItems: (Omit<ListViewToken, 'item'> & { item: Row })[] }) => {
+      const currentBook = bookRef.current;
+      if (!currentBook) return;
+      const visible = viewableItems.flatMap((token) =>
+        token.isViewable && token.item.kind === 'verse' ? [token.item.verse] : [],
+      );
+      if (restoring.current) {
+        const desired = restoring.current;
+        if (!visible.some((v) => v.chapter === desired.chapter && v.number === desired.verse))
+          return;
+        restoring.current = null;
+      }
+      const verse = visible[0];
+      if (!verse) return;
+      const chapter = chaptersRef.current.find((c) => c.number === verse.chapter);
+      if (!chapter) return;
+      const verseCount = chapter.verses.at(-1)?.number ?? 1;
+      trackerRef.current.visible(
+        {
+          bookId: currentBook.id,
+          bookName: currentBook.name,
+          bookSlug: currentBook.slug,
+          chapter: verse.chapter,
+          verseCount,
+          lastVerse: verse.number,
+        },
+        visible.some((v) => v.chapter === verse.chapter && v.number === verseCount),
+      );
+    },
+  ).current;
   const typography = useTypography();
   const repository = useBible();
   const { t } = useTranslation();
@@ -48,6 +92,9 @@ export function BibleScreen() {
   const [screenReader, setScreenReader] = useState(false);
   const [target, setTarget] = useState<{ chapter: number; verse: number } | null>(null);
   const [highlight, setHighlight] = useState<number | null>(null);
+  useEffect(() => {
+    trackerRef.current.block(Boolean(query.trim()) || selector !== null || ribbonVerse !== null);
+  }, [query, selector, ribbonVerse]);
   const routed = useRef('');
   const list = useRef<FlatList<Row>>(null);
   const request = useRef(0);
@@ -113,6 +160,15 @@ export function BibleScreen() {
         if (id !== request.current) return;
         if (!rows.length || !rows.some((row) => row.number === verse))
           throw new Error('INVALID_REFERENCE');
+        trackerRef.current.open({
+          bookId: next.id,
+          bookName: next.name,
+          bookSlug: next.slug,
+          chapter,
+          verseCount: rows.at(-1)?.number ?? rows.length,
+          lastVerse: verse,
+        });
+        restoring.current = { chapter, verse };
         setBook(next);
         setChapters([{ number: chapter, verses: rows }]);
         setTarget({ chapter, verse });
@@ -181,6 +237,8 @@ export function BibleScreen() {
       clearTimeout(timer);
     };
   }, [query, page, repository, setImmersive]);
+  bookRef.current = book;
+  chaptersRef.current = chapters;
   const rows = useMemo<Row[]>(
     () =>
       chapters.flatMap((chapter) => [
@@ -204,7 +262,7 @@ export function BibleScreen() {
   const scrollToTarget = () => {
     if (targetIndex >= 0 && scrollTries.current < 5) {
       scrollTries.current++;
-      list.current?.scrollToIndex({ index: targetIndex, animated: false, viewPosition: 0.1 });
+      list.current?.scrollToIndex({ index: targetIndex, animated: false, viewPosition: 0 });
     }
   };
   useEffect(() => {
@@ -257,6 +315,7 @@ export function BibleScreen() {
         maxLength={300}
         onChangeText={(text) => {
           setPage(0);
+          if (text.trim()) trackerRef.current.suspend();
           setQuery(text);
         }}
         onSubmitEditing={() => {
@@ -304,6 +363,7 @@ export function BibleScreen() {
       style={{ flex: 1, backgroundColor: colors.bg }}
     >
       {!immersive && header}
+      <HistoryNotice />
       {error && (
         <View style={{ padding: 16, gap: 8 }}>
           <Text accessibilityRole="alert">{t('bibleActionError')}</Text>
@@ -324,6 +384,7 @@ export function BibleScreen() {
       )}
       {query.trim() ? (
         <FlatList
+          key="search"
           data={hits}
           keyExtractor={(item) => String(item.id)}
           keyboardShouldPersistTaps="handled"
@@ -381,6 +442,7 @@ export function BibleScreen() {
         />
       ) : !book ? (
         <FlatList
+          key="catalog"
           data={books}
           keyExtractor={(item) => String(item.id)}
           contentContainerStyle={{ padding: 16 }}
@@ -396,6 +458,9 @@ export function BibleScreen() {
         />
       ) : (
         <FlatList
+          key={`reader-${book.id}`}
+          viewabilityConfig={viewability}
+          onViewableItemsChanged={onVisible}
           ref={list}
           data={rows}
           keyExtractor={(item) => item.key}
@@ -437,6 +502,12 @@ export function BibleScreen() {
               </Text>
             ) : (
               <Pressable
+                onLongPress={() => setRibbonVerse(item.verse)}
+                accessibilityHint={t('ribbonHint')}
+                onAccessibilityAction={(event) => {
+                  if (event.nativeEvent.actionName === 'longpress') setRibbonVerse(item.verse);
+                }}
+                accessibilityActions={[{ name: 'longpress', label: t('markReadingPoint') }]}
                 onPress={() => setImmersive(false)}
                 accessibilityLabel={t('verseFullLabel', {
                   book: book.name,
@@ -468,6 +539,26 @@ export function BibleScreen() {
         </View>
       )}
       <BottomSheet
+        visible={ribbonVerse !== null}
+        title={t('markReadingPoint')}
+        onClose={() => setRibbonVerse(null)}
+      >
+        <Button
+          label={t('markReadingPoint')}
+          onPress={() => {
+            if (book && ribbonVerse)
+              history.store?.ribbon({
+                bookId: book.id,
+                bookName: book.name,
+                bookSlug: book.slug,
+                chapter: ribbonVerse.chapter,
+                verse: ribbonVerse.number,
+              });
+            setRibbonVerse(null);
+          }}
+        />
+      </BottomSheet>
+      <BottomSheet
         visible={selector !== null}
         title={t(
           selector === 'books'
@@ -494,7 +585,12 @@ export function BibleScreen() {
             {Array.from({ length: book.chapterCount }, (_, index) => (
               <Button
                 key={index}
-                label={t('chapterNumber', { number: index + 1 })}
+                label={t(
+                  history.ribbons.some((r) => r.bookId === book.id && r.chapter === index + 1)
+                    ? 'ribbonChapter'
+                    : 'chapterNumber',
+                  { number: index + 1 },
+                )}
                 variant="quiet"
                 onPress={() => {
                   void openChapter(book, index + 1);

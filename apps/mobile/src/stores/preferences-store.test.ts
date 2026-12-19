@@ -28,6 +28,8 @@ it('hidrata antes de aceitar ajustes e restaura preferências após recriar a st
   const next = createPreferencesStore(storage);
   await next.getState().hydrate();
   expect(next.getState().preferences).toEqual({
+    historyPaused: false,
+    completionMs: 2000,
     margin: 24,
     theme: 'parchment',
     font: 'crimson',

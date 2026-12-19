@@ -1,3 +1,7 @@
+import { FlatList } from 'react-native';
+jest.mock('expo-router/drawer', () => ({ useDrawerStatus: () => 'closed' }));
+import { defaultPreferences } from '../../stores/preferences-store';
+import { ThemeProvider } from '../../design-system/theme-provider';
 import '../../i18n';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react-native';
 import { BibleScreen } from './bible-screen';
@@ -33,14 +37,17 @@ const mockRepository = {
   resolveReference: jest.fn(() => Promise.resolve({ book: mockBook, chapter: 3, verse: 16 })),
 };
 const mockSetParams = jest.fn();
+const mockRouter = { setParams: mockSetParams };
+let mockParams: { book?: string; chapter?: string; verse?: string } = {};
 jest.mock('../../db/bible-provider', () => ({ useBible: () => mockRepository }));
 jest.mock('expo-router', () => ({
-  useRouter: () => ({ setParams: mockSetParams }),
-  useLocalSearchParams: () => ({}),
+  useRouter: () => mockRouter,
+  useLocalSearchParams: () => mockParams,
   useFocusEffect: () => undefined,
 }));
 beforeEach(() => {
   jest.clearAllMocks();
+  mockParams = {};
 });
 it('abre uma referência pela camada local e exibe o texto do versículo', async () => {
   await render(<BibleScreen />);
@@ -71,4 +78,35 @@ it('falha de consulta é recuperável sem depender da rede', async () => {
   expect(await screen.findByRole('alert')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Tentar novamente' }));
   expect(await screen.findByText('João')).toBeTruthy();
+});
+
+it.each([16, 30])('retoma versículo pelo índice com fonte %i', async (fontSize) => {
+  const scroll = jest
+    .spyOn(FlatList.prototype as FlatList<unknown>, 'scrollToIndex')
+    .mockImplementation(() => undefined);
+  try {
+    mockParams = { book: 'joao', chapter: '3', verse: '16' };
+    mockRepository.getChapter.mockResolvedValueOnce(
+      Array.from({ length: 36 }, (_, index) => ({
+        ...mockVerse,
+        id: 43003001 + index,
+        number: index + 1,
+        text: index === 15 ? mockVerse.text : 'Versículo de teste',
+      })),
+    );
+    await render(
+      <ThemeProvider preferences={{ ...defaultPreferences, fontSize }}>
+        <BibleScreen />
+      </ThemeProvider>,
+    );
+    expect(
+      await screen.findByLabelText('João, capítulo 3, versículo 16. Porque Deus amou o mundo'),
+    ).toBeTruthy();
+    await waitFor(() =>
+      expect(scroll).toHaveBeenCalledWith({ index: 16, animated: false, viewPosition: 0 }),
+    );
+    expect(mockSetParams).toHaveBeenCalledWith({ book: 'joao', chapter: '3', verse: '16' });
+  } finally {
+    scroll.mockRestore();
+  }
 });

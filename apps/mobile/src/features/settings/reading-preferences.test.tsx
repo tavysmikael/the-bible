@@ -27,6 +27,8 @@ it('ajustes acessíveis mudam tema e tipografia na prévia e persistem', async (
   await fireEvent.press(screen.getByLabelText('Aumentar entrelinha'));
   await waitFor(() =>
     expect(store.getState().preferences).toEqual({
+      historyPaused: false,
+      completionMs: 2000,
       margin: 24,
       theme: 'parchment',
       font: 'lora',

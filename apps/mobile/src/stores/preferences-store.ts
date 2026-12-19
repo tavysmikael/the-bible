@@ -6,6 +6,8 @@ export const preferencesSchema = z.object({
   font: z.enum(['garamond', 'lora', 'crimson']),
   fontSize: z.number().int().min(16).max(30),
   lineHeight: z.number().min(1.3).max(2),
+  historyPaused: z.boolean().default(false),
+  completionMs: z.number().int().min(1000).max(10000).default(2000),
   margin: z.number().int().min(12).max(40).default(24),
 });
 export type Preferences = z.infer<typeof preferencesSchema>;
@@ -15,6 +17,8 @@ export const defaultPreferences: Preferences = {
   fontSize: 20,
   lineHeight: 1.6,
   margin: 24,
+  historyPaused: false,
+  completionMs: 2000,
 };
 export interface PreferencesStorage {
   getItem(key: string): Promise<string | null>;
