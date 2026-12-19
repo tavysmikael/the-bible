@@ -1,4 +1,7 @@
-jest.mock('../db/userdata/client', () => ({ initializeUserdata: () => Promise.resolve() }));
+import type { PropsWithChildren } from 'react';
+jest.mock('../db/userdata/gate', () => ({
+  UserdataGate: ({ children }: PropsWithChildren) => children,
+}));
 import '../i18n';
 import { loadAsync } from 'expo-font';
 import { render, screen, fireEvent } from '@testing-library/react-native';

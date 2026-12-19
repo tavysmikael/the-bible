@@ -1,3 +1,4 @@
+import { ContinueReading, HistoryList, Ribbons } from '../../features/history/history-ui';
 import type { ComponentRef } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRef } from 'react';
@@ -82,17 +83,14 @@ export function AppDrawerContent(props: DrawerContentComponentProps) {
         <Text variant="label" accessibilityRole="header">
           {t('continueReading')}
         </Text>
-        <Text variant="caption" tone="secondary">
-          {t('noReadingDescription')}
-        </Text>
+        <ContinueReading onNavigate={navigate} />
       </View>
       <View>
         <Text variant="label" accessibilityRole="header">
           {t('recents')}
         </Text>
-        <Text variant="caption" tone="secondary">
-          {t('noRecents')}
-        </Text>
+        <HistoryList compact onNavigate={navigate} />
+        <Ribbons onNavigate={navigate} />
         <ListRow title={t('history')} onPress={() => navigate('/history')} />
         <ListRow title={t('progress')} onPress={() => navigate('/progress')} />
       </View>

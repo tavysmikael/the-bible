@@ -4,23 +4,34 @@
 
 - Etapa preliminar concluída: briefing original em [BRIEFING.md](BRIEFING.md) e instrução em [CLAUDE.md](../CLAUDE.md).
 - Commit inicial: `3e1c1d8`, `docs: adiciona briefing do projeto`, enviado a `origin/main`.
-- Branch atual: `feat/fase-2-biblia-local`, criada da main após o aceite e integração da Fase 1. Branches anteriores preservadas.
+- Branch atual: `feat/fase-3-historico`, criada de origin/main após integrar a Fase 2. Branches anteriores preservadas. Mesmo worktree histórico para manter dependências e ambiente local.
 - Fase 0 aceita pelo usuário em 07/12/2026: confirmou que o app está funcionando e autorizou avançar ao planejamento da Fase 1. [PR #17](https://github.com/tavysmikael/the-bible/pull/17) integrado à main em da05cc9, com CI verde no head e34ecb2 ([execução](https://github.com/tavysmikael/the-bible/actions/runs/47838230426)).
 
 ## Autorização de continuidade — 18/12/2026
 
 O usuário autorizou executar todas as fases restantes, testes, commits e PRs sem novas pausas de aprovação. Permanecem as restrições de custo, segurança, compatibilidade e preservação do checkout legado. Cada fase mantém incremento funcional, branch, documentação e revisão por CI.
 
-## Fase 2 — implementada e validada localmente
+## Fase 3 — implementada e validada localmente
+
+- Autorização reiterada pelo usuário para executar todas as fases restantes, testes e commits sem pedir aprovação. Não é necessário novo “ok”. [Plano](PLANO-FASE-3.md).
+- Migração aditiva 0001: reading_history único por livro/capítulo e ribbons única por livro, UUID v7 no cliente e timestamps/soft delete. KV e metadados preservados.
+- Repository Drizzle com transações; store com fila, recuperação de erro e snapshots. Pausa descarta rastreamento pendente; ações manuais permanecem disponíveis.
+- Rastreador com debounce 800 ms, duração monotônica e conclusão contínua configurável (padrão 2 s). Suspende ao desfocar, em segundo plano, no Drawer, busca e painéis. Proteção contra sobrescrever a posição durante restauração inicial.
+- Sidebar e Início reais: continuar, recentes por data local, pin, apagar com deslize ou botão e desfazer por 8 s; busca, tela completa de histórico e limpeza com confirmação. Progresso por livro e fita por toque longo com alternativa acessível.
+- Dependências gratuitas: uuid 14.0.3 e expo-crypto 58.0.9 (Go). Tipos e lint passaram; Expo Doctor 20/20 e install --check passaram. Rodada completa: 64 testes aprovados (41 Jest mobile, 7 SQLite/migrações, 7 API, 7 dados e 2 contratos). Build API e Android/Hermes passaram: 2.351 módulos, HBC de 5,9 MB. CI remoto pendente.
+- Testes novos: SQL real de upsert/estatísticas, exclusão/desfazer, fitas, fila/pausa, datas; relógio controlado de debounce/conclusão; foco/segundo plano; componentes pin/apagar/desfazer/busca/progresso e retomada com fontes 16/30.
+- [ADR 0004](adr/0004-historico-e-retomada.md), [aprendizado](learning/fase-3.md) e [roteiro físico](PERFORMANCE.md). O agente não executou fechamento/reabertura e gestos em aparelho; testes de fonte validam índice lógico, não pixels reais.
+
+## Fase 2 — integrada à main
 
 - [Plano](PLANO-FASE-2.md) autorizado; fonte BLIVRE preservada byte a byte. Gerador SQLite com FTS5, hash de fonte, integridade e seed de servidor: 66 livros, 1.189 capítulos e 31.102 versículos.
 - Repository tipado compartilhado; consultas parametrizadas, busca sem acentos e destaque Text. Abreviações Jo/Jó diferenciadas. SQLiteProvider importa asset versionado e protege a conexão com query_only.
 - Leitor com referência, busca paginada com debounce, capítulo/livro, rolagem entre capítulos, margens e modo imersivo; leitor de tela mantém controles. Preferências anteriores recebem margem padrão sem perda.
 - Drizzle estável, SQL/journal/snapshot e gerador TypeScript de migrações. Tabela interna app_meta; migração preserva KV, é repetível e reverte em falha.
 - Expo 58.1.4 / Router 58.1.1 / RN 0.88.2, demais patches conforme matriz SDK 58. Doctor 20/20 e install --check passaram em 18/12/2026.
-- Tipos e lint passaram. Mobile: 31 testes de componentes/unidade e dois de migração SQLite real. Dados: sete testes; contratos: dois; API: sete com PostgreSQL isolado. Total: 49 testes aprovados na rodada completa. CI remoto ainda pendente.
+- Tipos e lint passaram. Mobile: 31 testes de componentes/unidade e dois de migração SQLite real. Dados: sete testes; contratos: dois; API: sete com PostgreSQL isolado. Total: 49 testes aprovados na rodada completa. CI remoto aprovado no head cb821100e5d55f71dd8b153f7d81ea8698a4c26f: [execução 50434166922](https://github.com/tavysmikael/the-bible/actions/runs/50434166922).
 - [ADR 0003](adr/0003-biblia-local-e-migracoes.md), [aprendizado](learning/fase-2.md) e [desempenho](PERFORMANCE.md). Consultas Node dos 1.189 capítulos: mediana 0,028 ms, p95 0,111 ms, máximo 0,674 ms. Não mede renderização no aparelho.
-- Instalação congelada, tipos, lint, formatação, build da API, peers e Android/Hermes passaram. Bundle com 2.310 módulos, HBC de 5,8 MB e asset SQLite de 9,6 MB. Próximo passo: PR e CI remoto.
+- Instalação congelada, tipos, lint, formatação, build da API, peers e Android/Hermes passaram. Bundle com 2.310 módulos, HBC de 5,8 MB e asset SQLite de 9,6 MB. [PR #26](https://github.com/tavysmikael/the-bible/pull/26) integrado em b7421f6273303e7009c2bbc5b830ca3401f6fa4b; branch preservada.
 - Sem acesso a aparelho físico: modo avião, gestos e meta de abertura Android seguem no roteiro manual documentado. Não alegar aceite físico.
 
 ## Fase 1 — aceita e integrada
@@ -182,4 +193,4 @@ O “ok” ao plano deve incluir aprovação dessas remoções; se não incluir,
 
 ## Próximo passo
 
-Executar o [plano da Fase 2](PLANO-FASE-2.md), autorizado em 18/12/2026, e seguir nas fases restantes sem novas pausas de aprovação. Registrar verificações, documentação, aprendizado e PR próprio em cada incremento. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.
+Concluir a validação/PR da Fase 3 e seguir pela Fase 4 (estudo pessoal) até a Fase 10, sem novas pausas de aprovação. A Fase 11 continua fora deste briefing. Registrar verificações, documentação, aprendizado e PR próprio em cada incremento. Continuar neste mesmo worktree para preservar ambiente local e credenciais do banco; seu nome de pasta é histórico.

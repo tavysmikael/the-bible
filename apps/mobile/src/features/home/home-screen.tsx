@@ -1,3 +1,4 @@
+import { ContinueReading, HistoryNotice } from '../history/history-ui';
 import { View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +8,6 @@ import { Text } from '../../components/ui/text';
 import { Card } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
 import { Skeleton } from '../../components/ui/skeleton';
-import { EmptyState } from '../../components/ui/empty-state';
 
 export function HomeScreen({ client }: { client: BibleApiClient | null }) {
   const { t } = useTranslation();
@@ -34,7 +34,8 @@ export function HomeScreen({ client }: { client: BibleApiClient | null }) {
         <Text variant="heading" accessibilityRole="header">
           {t('continueReading')}
         </Text>
-        <EmptyState compact title={t('noReading')} description={t('noReadingDescription')} />
+        <HistoryNotice />
+        <ContinueReading />
       </Card>
       <Card>
         <Text variant="heading" accessibilityRole="header">
